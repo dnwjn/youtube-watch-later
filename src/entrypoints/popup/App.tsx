@@ -13,9 +13,16 @@ import {
 } from '~/helpers/i18n'
 import useI18n from '~/hooks/useI18n'
 import useStorage from '~/hooks/useStorage'
-import { ButtonOpacity, ButtonVisibility } from '~/types'
+import { ButtonOpacity, ButtonVisibility, ThumbnailModifier } from '~/types'
 
 import '~/css/popup.css'
+
+const thumbnailModifiers = [
+  { value: ThumbnailModifier.Alt, label: 'Alt / Option' },
+  { value: ThumbnailModifier.Ctrl, label: 'Ctrl / Cmd' },
+  { value: ThumbnailModifier.Shift, label: 'Shift' },
+  { value: ThumbnailModifier.Always, label: 'Always' },
+]
 
 const Popup = () => {
   const { t, language } = useI18n()
@@ -34,6 +41,14 @@ const Popup = () => {
   const [isLogging, setIsLogging] = useStorage<boolean>('isLogging', false)
   const [markNotificationsAsRead, setMarkNotificationsAsRead] =
     useStorage<boolean>('markNotificationsAsRead', false)
+  const [fullThumbnailTrigger, setFullThumbnailTrigger] = useStorage<boolean>(
+    'fullThumbnailTrigger',
+    false,
+  )
+  const [fullThumbnailModifier, setFullThumbnailModifier] = useStorage<string>(
+    'fullThumbnailModifier',
+    ThumbnailModifier.Alt,
+  )
   const [openWhatsNewOnUpdate, setOpenWhatsNewOnUpdate] = useStorage<boolean>(
     'openWhatsNewOnUpdate',
     true,
@@ -100,6 +115,60 @@ const Popup = () => {
           <p className="instruction spacing">
             {t('popup.general.markRead.scope')}
           </p>
+        </div>
+
+        <div className="setting">
+          <h3 className="title">Add by clicking the thumbnail</h3>
+
+          <button
+            className="button"
+            onClick={() => setFullThumbnailTrigger(!fullThumbnailTrigger)}>
+            <div className="default">
+              <span className="status">
+                {fullThumbnailTrigger ? 'Enabled' : 'Disabled'}
+              </span>
+            </div>
+            <div className="hover">
+              <span className="status">
+                {fullThumbnailTrigger ? 'Disable' : 'Enable'}
+              </span>
+            </div>
+          </button>
+
+          <p className="instruction spacing">
+            When enabled, clicking a thumbnail while holding the modifier key
+            adds the video to Watch Later instead of opening it. Hovering a
+            thumbnail while holding the key shows what a click will do.
+          </p>
+
+          {fullThumbnailTrigger && (
+            <>
+              <h3 className="title spacing">Modifier key</h3>
+
+              {thumbnailModifiers.map(({ value, label }) => (
+                <button
+                  key={value}
+                  className="button w-half"
+                  disabled={fullThumbnailModifier === value}
+                  onClick={() => setFullThumbnailModifier(value)}>
+                  <div className="default">
+                    <span className="status">{label}</span>
+                  </div>
+                  <div className="hover">
+                    <span className="status">Change to {label}</span>
+                  </div>
+                </button>
+              ))}
+
+              {fullThumbnailModifier === ThumbnailModifier.Always && (
+                <p className="instruction spacing">
+                  With "Always", every click on a thumbnail adds the video, so
+                  it can no longer be opened by clicking it. Hold Ctrl, Cmd,
+                  Shift or Alt to open it normally.
+                </p>
+              )}
+            </>
+          )}
         </div>
 
         <div className="setting">

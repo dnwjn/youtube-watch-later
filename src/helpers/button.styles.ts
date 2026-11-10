@@ -316,6 +316,48 @@ yt-thumbnail-view-model:has(> #ytwl-shadow-container) {
     right: 5px;
 }
 
+.trigger-overlay {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 12px;
+    background-color: rgba(0,0,0,0.6);
+    color: #f1f1f1;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none !important;
+    /* Above the thumbnail and preview, below the button (z-index 2000). */
+    z-index: 1999;
+}
+
+.trigger-overlay.success {
+    background-color: rgba(22,101,52,0.75);
+}
+
+.trigger-overlay.error {
+    background-color: rgba(153,27,27,0.75);
+}
+
+.trigger-overlay-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.trigger-overlay-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.trigger-overlay-icon svg.with-fill {
+    fill: currentColor;
+}
+
 .watch-later-btn svg {
     pointer-events: none;
     display: inherit;

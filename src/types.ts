@@ -15,6 +15,13 @@ export class ButtonVisibility {
   static Hover = 'visibility-hover'
 }
 
+export class ThumbnailModifier {
+  static Alt = 'alt'
+  static Ctrl = 'ctrl'
+  static Shift = 'shift'
+  static Always = 'always'
+}
+
 export class ButtonStatus {
   static Hidden = 0
   static Default = 1

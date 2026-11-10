@@ -1,6 +1,12 @@
 import { create } from 'zustand'
 
 import type { YTData } from '~/interfaces'
+import { ThumbnailModifier } from '~/types'
+
+export interface ThumbnailTriggerSettings {
+  enabled: boolean
+  modifier: string
+}
 
 interface WatchLaterState {
   ytData: YTData | null
@@ -8,6 +14,8 @@ interface WatchLaterState {
   enabled: boolean
   latestElementRef: HTMLElement | null
   videoPreviewIsHovered: boolean
+  thumbnailTrigger: ThumbnailTriggerSettings
+  modifierHeld: boolean
   addedVideoIds: Set<string>
   pendingVideoIds: Set<string>
   erroredVideoIds: Set<string>
@@ -16,6 +24,8 @@ interface WatchLaterState {
   setEnabled: (enabled: boolean) => void
   setLatestElementRef: (el: HTMLElement) => void
   setVideoPreviewIsHovered: (hovered: boolean) => void
+  setThumbnailTrigger: (settings: ThumbnailTriggerSettings) => void
+  setModifierHeld: (held: boolean) => void
   markVideoAsPending: (videoId: string) => void
   markVideoAsAdded: (videoId: string) => void
   markVideoAsErrored: (videoId: string) => void
@@ -28,6 +38,8 @@ export const useWatchLaterStore = create<WatchLaterState>((set) => ({
   enabled: false,
   latestElementRef: null,
   videoPreviewIsHovered: false,
+  thumbnailTrigger: { enabled: false, modifier: ThumbnailModifier.Alt },
+  modifierHeld: false,
   addedVideoIds: new Set(),
   pendingVideoIds: new Set(),
   erroredVideoIds: new Set(),
@@ -37,6 +49,9 @@ export const useWatchLaterStore = create<WatchLaterState>((set) => ({
   setLatestElementRef: (el: HTMLElement) => set({ latestElementRef: el }),
   setVideoPreviewIsHovered: (hovered: boolean) =>
     set({ videoPreviewIsHovered: hovered }),
+  setThumbnailTrigger: (thumbnailTrigger: ThumbnailTriggerSettings) =>
+    set({ thumbnailTrigger }),
+  setModifierHeld: (modifierHeld: boolean) => set({ modifierHeld }),
   // These three keep a video's in-flight/added/errored status keyed by id
   // (not tied to a specific button component instance) so that a button
   // torn down and remounted mid-request or mid-error-display picks its
