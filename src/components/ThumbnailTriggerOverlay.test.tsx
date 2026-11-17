@@ -43,8 +43,7 @@ beforeEach(() => {
     pendingVideoIds: new Set(),
     erroredVideoIds: new Set(),
     modifierHeld: false,
-    latestElementRef: null,
-    videoPreviewIsHovered: false,
+    hoveredCard: null,
   })
 })
 
@@ -59,7 +58,7 @@ const renderOverlay = (card: HTMLElement) =>
 
 const hover = (card: HTMLElement) =>
   act(() => {
-    card.dispatchEvent(new MouseEvent('mouseenter'))
+    useWatchLaterStore.getState().setHoveredCard(card)
   })
 
 describe('ThumbnailTriggerOverlay', () => {
@@ -119,7 +118,7 @@ describe('ThumbnailTriggerOverlay', () => {
 
     act(() => useWatchLaterStore.getState().markVideoAsPending('abc'))
     expect(container.querySelector('.trigger-overlay')).toHaveTextContent(
-      'Adding…',
+      'Adding...',
     )
 
     act(() => useWatchLaterStore.getState().markVideoAsAdded('abc'))
@@ -132,17 +131,36 @@ describe('ThumbnailTriggerOverlay', () => {
     expect(container.querySelector('.trigger-overlay')).toHaveClass('error')
   })
 
-  it('shows for the card whose hover preview is hovered', () => {
+  it('stays shown when the card is left for the hover preview', () => {
     setup({})
     const card = makeCard()
     const { container } = renderOverlay(card)
+    hover(card)
 
-    act(() =>
-      useWatchLaterStore.setState({
-        latestElementRef: card,
-        videoPreviewIsHovered: true,
-      }),
-    )
+    act(() => {
+      card.dispatchEvent(new MouseEvent('mouseleave'))
+    })
+
+    expect(container.querySelector('.trigger-overlay')).not.toBeNull()
+  })
+
+  it('hides once another card is hovered', () => {
+    setup({})
+    const card = makeCard()
+    const { container } = renderOverlay(card)
+    hover(card)
+
+    act(() => useWatchLaterStore.getState().setHoveredCard(makeCard()))
+
+    expect(container.querySelector('.trigger-overlay')).toBeNull()
+  })
+
+  it('picks up a pointer already over the card on mount', () => {
+    setup({})
+    const card = makeCard()
+    card.matches = ((selector: string) =>
+      selector === ':hover') as unknown as Element['matches']
+    const { container } = renderOverlay(card)
 
     expect(container.querySelector('.trigger-overlay')).not.toBeNull()
   })

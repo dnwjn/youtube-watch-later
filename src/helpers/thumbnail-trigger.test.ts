@@ -367,6 +367,26 @@ describe('watchThumbnailTrigger modifier state', () => {
     expect(held()).toBe(true)
   })
 
+  it('tracks the hovered card from mouseover, keeping it over the preview', () => {
+    configure(ThumbnailModifier.Alt)
+    const { card, image } = addCard()
+    const preview = document.createElement('ytd-video-preview')
+    document.body.appendChild(preview)
+    stop = watchThumbnailTrigger()
+    const hovered = () => useWatchLaterStore.getState().hoveredCard
+    const over = (target: Element) =>
+      target.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+
+    over(image)
+    expect(hovered()).toBe(card)
+
+    over(preview)
+    expect(hovered()).toBe(card)
+
+    over(document.body)
+    expect(hovered()).toBeNull()
+  })
+
   it('releases the modifier when the window loses focus', () => {
     configure(ThumbnailModifier.Alt)
     stop = watchThumbnailTrigger()

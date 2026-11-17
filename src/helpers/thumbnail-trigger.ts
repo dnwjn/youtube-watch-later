@@ -157,6 +157,27 @@ export const watchThumbnailTrigger = () => {
   // modifier "stuck" as held.
   const releaseModifier = () => {
     if (store.getState().modifierHeld) store.getState().setModifierHeld(false)
+    if (store.getState().hoveredCard) store.getState().setHoveredCard(null)
+  }
+
+  // Hover is tracked from `mouseover` alone, never from `mouseleave`: when
+  // YouTube's preview player appears over the thumbnail the card gets a
+  // `mouseleave` although the pointer has not moved, and the preview's own
+  // `mouseover` may not follow until it does. The card stays hovered while
+  // the pointer is on the preview.
+  const syncHoveredCard = (event: MouseEvent) => {
+    const { target } = event
+    if (!(target instanceof Element)) return
+    if (target.closest(PREVIEW_SELECTOR)) return
+
+    const card = closestCard(target)
+    if (card !== store.getState().hoveredCard)
+      store.getState().setHoveredCard(card)
+  }
+
+  const onMouseOver = (event: MouseEvent) => {
+    syncModifierHeld(event)
+    syncHoveredCard(event)
   }
 
   const onClick = (event: MouseEvent) => {
@@ -188,7 +209,7 @@ export const watchThumbnailTrigger = () => {
   window.addEventListener('mousedown', onMouseDown, true)
   window.addEventListener('keydown', syncModifierHeld, true)
   window.addEventListener('keyup', syncModifierHeld, true)
-  window.addEventListener('mouseover', syncModifierHeld, {
+  window.addEventListener('mouseover', onMouseOver, {
     capture: true,
     passive: true,
   })
@@ -203,7 +224,7 @@ export const watchThumbnailTrigger = () => {
     window.removeEventListener('mousedown', onMouseDown, true)
     window.removeEventListener('keydown', syncModifierHeld, true)
     window.removeEventListener('keyup', syncModifierHeld, true)
-    window.removeEventListener('mouseover', syncModifierHeld, true)
+    window.removeEventListener('mouseover', onMouseOver, true)
     window.removeEventListener('blur', releaseModifier)
     document.removeEventListener('visibilitychange', releaseModifier)
     releaseModifier()

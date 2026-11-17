@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo } from 'react'
 
 import WatchLaterIcon from '~/components/WatchLaterIcon'
 import { getVideoId } from '~/helpers/extracting'
@@ -30,10 +30,9 @@ const ThumbnailTriggerOverlay = ({ anchor }: { anchor: ButtonAnchor }) => {
       state.modifierHeld,
   )
   const url = useWatchLaterStore((state) => state.url)
-  const isPreviewHoveredForElement = useWatchLaterStore(
-    (state) =>
-      state.videoPreviewIsHovered && state.latestElementRef === element,
-  )
+  // Set by `watchThumbnailTrigger` from `mouseover`, so it holds while
+  // YouTube's preview player covers the thumbnail and across remounts.
+  const isHovered = useWatchLaterStore((state) => state.hoveredCard === element)
   const videoId = useMemo(() => getVideoId(element), [element])
   const isAdded = useWatchLaterStore(
     (state) => !!videoId && state.addedVideoIds.has(videoId),
@@ -44,23 +43,15 @@ const ThumbnailTriggerOverlay = ({ anchor }: { anchor: ButtonAnchor }) => {
   const isPending = useWatchLaterStore(
     (state) => !!videoId && state.pendingVideoIds.has(videoId),
   )
-  const [isHovered, setIsHovered] = useState(false)
-
+  // A remount under a stationary pointer gets no new `mouseover`.
   useEffect(() => {
-    const onEnter = () => setIsHovered(true)
-    const onLeave = () => setIsHovered(false)
+    const { hoveredCard, setHoveredCard } = useWatchLaterStore.getState()
 
-    element.addEventListener('mouseenter', onEnter)
-    element.addEventListener('mouseleave', onLeave)
-
-    return () => {
-      element.removeEventListener('mouseenter', onEnter)
-      element.removeEventListener('mouseleave', onLeave)
-    }
+    if (!hoveredCard && element.matches(':hover')) setHoveredCard(element)
   }, [element])
 
   if (!active || !videoId) return null
-  if (!isHovered && !isPreviewHoveredForElement) return null
+  if (!isHovered) return null
   if (!elementCanAddVideo(element, url, true)) return null
 
   const { offsetX, offsetY, width, height } = computeThumbnailBox(element)

@@ -13,6 +13,7 @@ interface WatchLaterState {
   url: string | null
   enabled: boolean
   latestElementRef: HTMLElement | null
+  hoveredCard: Element | null
   videoPreviewIsHovered: boolean
   thumbnailTrigger: ThumbnailTriggerSettings
   modifierHeld: boolean
@@ -23,6 +24,7 @@ interface WatchLaterState {
   setUrl: (url: string) => void
   setEnabled: (enabled: boolean) => void
   setLatestElementRef: (el: HTMLElement) => void
+  setHoveredCard: (card: Element | null) => void
   setVideoPreviewIsHovered: (hovered: boolean) => void
   setThumbnailTrigger: (settings: ThumbnailTriggerSettings) => void
   setModifierHeld: (held: boolean) => void
@@ -37,6 +39,7 @@ export const useWatchLaterStore = create<WatchLaterState>((set) => ({
   url: null,
   enabled: false,
   latestElementRef: null,
+  hoveredCard: null,
   videoPreviewIsHovered: false,
   thumbnailTrigger: { enabled: false, modifier: ThumbnailModifier.Alt },
   modifierHeld: false,
@@ -47,6 +50,7 @@ export const useWatchLaterStore = create<WatchLaterState>((set) => ({
   setUrl: (url: string) => set({ url }),
   setEnabled: (enabled: boolean) => set({ enabled }),
   setLatestElementRef: (el: HTMLElement) => set({ latestElementRef: el }),
+  setHoveredCard: (hoveredCard: Element | null) => set({ hoveredCard }),
   setVideoPreviewIsHovered: (hovered: boolean) =>
     set({ videoPreviewIsHovered: hovered }),
   setThumbnailTrigger: (thumbnailTrigger: ThumbnailTriggerSettings) =>
