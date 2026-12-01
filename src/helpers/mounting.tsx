@@ -1,6 +1,7 @@
 import React from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 
+import ThumbnailTriggerOverlay from '~/components/ThumbnailTriggerOverlay'
 import WatchLaterButton from '~/components/WatchLaterButton'
 import { buttonStyles } from '~/helpers/button.styles'
 import {
@@ -14,6 +15,7 @@ import {
   previewOverlayAnchorSelector,
   watchOverlayEviction,
 } from '~/helpers/overlay'
+import { watchThumbnailTrigger } from '~/helpers/thumbnail-trigger'
 import { watchVideoPreview } from '~/helpers/video-preview'
 import type { ButtonAnchor } from '~/interfaces'
 
@@ -90,7 +92,13 @@ const createShadowHost = () => {
 
 const renderButton = (container: Element, anchor: ButtonAnchor): Root => {
   const root = createRoot(container)
-  root.render(<WatchLaterButton anchor={anchor} />)
+  root.render(
+    <>
+      <WatchLaterButton anchor={anchor} />
+      {/* Only thumbnail cards can be triggered by a modifier+click. */}
+      {anchor.type === 'overlay' && <ThumbnailTriggerOverlay anchor={anchor} />}
+    </>,
+  )
 
   return root
 }
@@ -284,11 +292,13 @@ export const startMounting = () => {
     overlay.teardown,
   )
   const stopWatchingPreview = watchVideoPreview()
+  const stopWatchingThumbnailTrigger = watchThumbnailTrigger()
 
   return () => {
     clearInterval(interval)
     stopWatching()
     stopWatchingPreview()
+    stopWatchingThumbnailTrigger()
     overlay.teardown()
     inlineMounts.forEach((mount) => {
       mount.root.unmount()

@@ -25,6 +25,8 @@ export interface Settings {
   buttonVisibility: string
   loggingEnabled: boolean
   markNotificationsAsRead: boolean
+  fullThumbnailTrigger: boolean
+  fullThumbnailModifier: string
 }
 
 export interface ButtonConfig {

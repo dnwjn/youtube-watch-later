@@ -1,13 +1,22 @@
 import { create } from 'zustand'
 
 import type { YTData } from '~/interfaces'
+import { ThumbnailModifier } from '~/types'
+
+export interface ThumbnailTriggerSettings {
+  enabled: boolean
+  modifier: string
+}
 
 interface WatchLaterState {
   ytData: YTData | null
   url: string | null
   enabled: boolean
   latestElementRef: HTMLElement | null
+  hoveredCard: Element | null
   videoPreviewIsHovered: boolean
+  thumbnailTrigger: ThumbnailTriggerSettings
+  modifierHeld: boolean
   addedVideoIds: Set<string>
   pendingVideoIds: Set<string>
   erroredVideoIds: Set<string>
@@ -15,7 +24,10 @@ interface WatchLaterState {
   setUrl: (url: string) => void
   setEnabled: (enabled: boolean) => void
   setLatestElementRef: (el: HTMLElement) => void
+  setHoveredCard: (card: Element | null) => void
   setVideoPreviewIsHovered: (hovered: boolean) => void
+  setThumbnailTrigger: (settings: ThumbnailTriggerSettings) => void
+  setModifierHeld: (held: boolean) => void
   markVideoAsPending: (videoId: string) => void
   markVideoAsAdded: (videoId: string) => void
   markVideoAsErrored: (videoId: string) => void
@@ -27,7 +39,10 @@ export const useWatchLaterStore = create<WatchLaterState>((set) => ({
   url: null,
   enabled: false,
   latestElementRef: null,
+  hoveredCard: null,
   videoPreviewIsHovered: false,
+  thumbnailTrigger: { enabled: false, modifier: ThumbnailModifier.Alt },
+  modifierHeld: false,
   addedVideoIds: new Set(),
   pendingVideoIds: new Set(),
   erroredVideoIds: new Set(),
@@ -35,8 +50,12 @@ export const useWatchLaterStore = create<WatchLaterState>((set) => ({
   setUrl: (url: string) => set({ url }),
   setEnabled: (enabled: boolean) => set({ enabled }),
   setLatestElementRef: (el: HTMLElement) => set({ latestElementRef: el }),
+  setHoveredCard: (hoveredCard: Element | null) => set({ hoveredCard }),
   setVideoPreviewIsHovered: (hovered: boolean) =>
     set({ videoPreviewIsHovered: hovered }),
+  setThumbnailTrigger: (thumbnailTrigger: ThumbnailTriggerSettings) =>
+    set({ thumbnailTrigger }),
+  setModifierHeld: (modifierHeld: boolean) => set({ modifierHeld }),
   // These three keep a video's in-flight/added/errored status keyed by id
   // (not tied to a specific button component instance) so that a button
   // torn down and remounted mid-request or mid-error-display picks its

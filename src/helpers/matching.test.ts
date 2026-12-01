@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
 import {
+  elementCanAddVideo,
   elementIsAnchor,
   elementIsInEndscreenSuggested,
   elementIsInMobilePlayerSuggested,
@@ -186,5 +187,41 @@ describe('elementNeedsButton', () => {
     anchor.href = 'https://www.youtube.com/feed/subscriptions'
     el.appendChild(anchor)
     expect(elementNeedsButton(el)).toBe(false)
+  })
+})
+
+describe('elementCanAddVideo', () => {
+  const WL = 'https://www.youtube.com/playlist?list=WL'
+  const PLAYLISTS = 'https://www.youtube.com/feed/playlists'
+  const HOME = 'https://www.youtube.com/'
+
+  it('is false while logged out', () => {
+    const el = document.createElement('ytd-rich-item-renderer')
+    expect(elementCanAddVideo(el, HOME, false)).toBe(false)
+  })
+
+  it('is true for a regular card', () => {
+    const el = document.createElement('ytd-rich-item-renderer')
+    expect(elementCanAddVideo(el, HOME, true)).toBe(true)
+  })
+
+  it('is false for playlist items on the Watch Later and playlists pages', () => {
+    const el = document.createElement('ytd-playlist-video-renderer')
+    expect(elementCanAddVideo(el, WL, true)).toBe(false)
+    expect(elementCanAddVideo(el, PLAYLISTS, true)).toBe(false)
+    expect(elementCanAddVideo(el, HOME, true)).toBe(true)
+  })
+
+  it('is false on the video detail buttons while playing from Watch Later', () => {
+    const el = document.createElement('div')
+    el.id = 'top-level-buttons-computed'
+    expect(
+      elementCanAddVideo(el, 'https://www.youtube.com/watch?v=a&list=WL', true),
+    ).toBe(false)
+  })
+
+  it('is true for notifications even on Watch Later', () => {
+    const el = document.createElement('ytd-notification-renderer')
+    expect(elementCanAddVideo(el, WL, true)).toBe(true)
   })
 })

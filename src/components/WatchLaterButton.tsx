@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import WatchLaterIcon from '~/components/WatchLaterIcon'
-import { addToWatchLater, markNotificationAsRead } from '~/helpers/api'
-import { hasPath, hasSearch } from '~/helpers/browser'
+import { addVideoToWatchLater } from '~/helpers/add-video'
 import { getVideoId } from '~/helpers/extracting'
 import {
+  elementCanAddVideo,
   elementIsInEndscreenSuggested,
   elementIsInMobilePlayerSuggested,
   elementIsInModernEndscreenSuggested,
@@ -15,15 +15,10 @@ import {
   elementIsOnVideoDetailPage,
 } from '~/helpers/matching'
 import { computeOverlayButtonStyle } from '~/helpers/overlay'
-import { getButtonLabels, getSettings } from '~/helpers/system'
+import { getSettings } from '~/helpers/system'
+import useButtonLabels from '~/hooks/useButtonLabels'
 import useOverlayAlignmentGuard from '~/hooks/useOverlayAlignmentGuard'
-import type {
-  ButtonAnchor,
-  ButtonConfig,
-  ButtonLabels,
-  Settings,
-  YTData,
-} from '~/interfaces'
+import type { ButtonAnchor, ButtonConfig, Settings, YTData } from '~/interfaces'
 import { useWatchLaterStore } from '~/store'
 import {
   ButtonOpacity,
@@ -90,14 +85,6 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
   const setLatestElementRef = useWatchLaterStore(
     (state) => state.setLatestElementRef,
   )
-  const markVideoAsPending = useWatchLaterStore(
-    (state) => state.markVideoAsPending,
-  )
-  const markVideoAsAdded = useWatchLaterStore((state) => state.markVideoAsAdded)
-  const markVideoAsErrored = useWatchLaterStore(
-    (state) => state.markVideoAsErrored,
-  )
-  const clearVideoError = useWatchLaterStore((state) => state.clearVideoError)
   const isPreviewHoveredForElement = useWatchLaterStore(
     (state) =>
       state.videoPreviewIsHovered && state.latestElementRef === element,
@@ -241,18 +228,7 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
 
   useOverlayAlignmentGuard(isOverlay, element, buttonRef)
 
-  const [labels, setLabels] = useState<ButtonLabels | null>(null)
-  useEffect(() => {
-    const loadLabels = () =>
-      getButtonLabels()
-        .then(setLabels)
-        .catch(() => {})
-
-    loadLabels()
-    window.addEventListener('ytwl-language-changed', loadLabels)
-
-    return () => window.removeEventListener('ytwl-language-changed', loadLabels)
-  }, [])
+  const labels = useButtonLabels()
 
   const label = labels
     ? {
@@ -291,28 +267,8 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
 
     if (status !== ButtonStatus.Default) return
 
-    if (videoId && ytData) {
-      setStatus(ButtonStatus.Loading)
-      markVideoAsPending(videoId)
-
-      addToWatchLater(ytData, videoId)
-        .then(() => {
-          markVideoAsAdded(videoId)
-          setStatus(ButtonStatus.Success)
-
-          if (isInNotification) {
-            markNotificationAsRead(ytData, element)
-          }
-        })
-        .catch(() => {
-          markVideoAsErrored(videoId)
-          setStatus(ButtonStatus.Error)
-          setTimeout(() => {
-            clearVideoError(videoId)
-            setStatus(ButtonStatus.Default)
-          }, 2000)
-        })
-    }
+    // The status follows from the store (see the sync effect below).
+    if (videoId) addVideoToWatchLater(element, videoId)
   }
 
   const onElementMouseEnter = () => {
@@ -375,14 +331,10 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
     setEnabledFromYtData()
   }, [ytData, setEnabledFromYtData])
 
-  const visible = useMemo(() => {
-    const isWL = hasSearch(url, 'list', 'WL')
-    const isPlaylists = hasPath(url, '/feed/playlists')
-    const isWatchLaterItem =
-      (isOnVideoDetail && isWL) || (isInPlaylist && (isWL || isPlaylists))
-
-    return enabled && (isInNotification || !isWatchLaterItem)
-  }, [enabled, isInPlaylist, isInNotification, isOnVideoDetail, url])
+  const visible = useMemo(
+    () => elementCanAddVideo(element, url, enabled),
+    [element, enabled, url],
+  )
 
   useEffect(() => {
     // status is also driven imperatively by addVideo's async flow

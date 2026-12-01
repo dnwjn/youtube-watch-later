@@ -13,9 +13,15 @@ import {
 } from '~/helpers/i18n'
 import useI18n from '~/hooks/useI18n'
 import useStorage from '~/hooks/useStorage'
-import { ButtonOpacity, ButtonVisibility } from '~/types'
+import { ButtonOpacity, ButtonVisibility, ThumbnailModifier } from '~/types'
 
 import '~/css/popup.css'
+
+const thumbnailModifiers = [
+  { value: ThumbnailModifier.Alt, label: 'Alt / Option' },
+  { value: ThumbnailModifier.Ctrl, label: 'Ctrl / Cmd' },
+  { value: ThumbnailModifier.Shift, label: 'Shift' },
+]
 
 const Popup = () => {
   const { t, language } = useI18n()
@@ -34,6 +40,14 @@ const Popup = () => {
   const [isLogging, setIsLogging] = useStorage<boolean>('isLogging', false)
   const [markNotificationsAsRead, setMarkNotificationsAsRead] =
     useStorage<boolean>('markNotificationsAsRead', false)
+  const [fullThumbnailTrigger, setFullThumbnailTrigger] = useStorage<boolean>(
+    'fullThumbnailTrigger',
+    false,
+  )
+  const [fullThumbnailModifier, setFullThumbnailModifier] = useStorage<string>(
+    'fullThumbnailModifier',
+    ThumbnailModifier.Alt,
+  )
   const [openWhatsNewOnUpdate, setOpenWhatsNewOnUpdate] = useStorage<boolean>(
     'openWhatsNewOnUpdate',
     true,
@@ -100,6 +114,70 @@ const Popup = () => {
           <p className="instruction spacing">
             {t('popup.general.markRead.scope')}
           </p>
+        </div>
+
+        <div className="setting">
+          <h3 className="title">{t('popup.general.thumbnailTrigger.title')}</h3>
+
+          <button
+            className="button"
+            onClick={() => setFullThumbnailTrigger(!fullThumbnailTrigger)}>
+            <div className="default">
+              <span className="status">
+                {fullThumbnailTrigger
+                  ? t('common.enabled')
+                  : t('common.disabled')}
+              </span>
+            </div>
+            <div className="hover">
+              <span className="status">
+                {fullThumbnailTrigger
+                  ? t('common.disable')
+                  : t('common.enable')}
+              </span>
+            </div>
+          </button>
+
+          <p className="instruction spacing">
+            {t('popup.general.thumbnailTrigger.description')}
+          </p>
+
+          {fullThumbnailTrigger && (
+            <>
+              <h3 className="title spacing">
+                {t('popup.general.thumbnailTrigger.modifier')}
+              </h3>
+
+              {[
+                ...thumbnailModifiers,
+                {
+                  value: ThumbnailModifier.Always,
+                  label: t('popup.button.visibility.always'),
+                },
+              ].map(({ value, label }) => (
+                <button
+                  key={value}
+                  className="button w-half"
+                  disabled={fullThumbnailModifier === value}
+                  onClick={() => setFullThumbnailModifier(value)}>
+                  <div className="default">
+                    <span className="status">{label}</span>
+                  </div>
+                  <div className="hover">
+                    <span className="status">
+                      {t('popup.general.thumbnailTrigger.choose')}
+                    </span>
+                  </div>
+                </button>
+              ))}
+
+              {fullThumbnailModifier === ThumbnailModifier.Always && (
+                <p className="instruction spacing">
+                  {t('popup.general.thumbnailTrigger.alwaysWarning')}
+                </p>
+              )}
+            </>
+          )}
         </div>
 
         <div className="setting">

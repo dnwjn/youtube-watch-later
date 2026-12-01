@@ -1,4 +1,4 @@
-import { isVideoUrl } from '~/helpers/browser'
+import { hasPath, hasSearch, isVideoUrl } from '~/helpers/browser'
 import { getMobileSuggestedMenuHref } from '~/helpers/extracting'
 
 export const elementIsAnchor = (element: Element) => element.tagName === 'A'
@@ -31,6 +31,22 @@ export const elementIsInMobilePlayerSuggested = (element: Element) =>
 
 export const elementIsOnVideoDetailPage = (element: Element) =>
   element.id === 'top-level-buttons-computed'
+
+// Videos already in Watch Later (or listed on the playlists feed) must not
+// offer adding, except in the notification drawer.
+export const elementCanAddVideo = (
+  element: Element,
+  url: string | null,
+  enabled: boolean,
+) => {
+  const isWL = hasSearch(url, 'list', 'WL')
+  const isPlaylists = hasPath(url, '/feed/playlists')
+  const isWatchLaterItem =
+    (elementIsOnVideoDetailPage(element) && isWL) ||
+    (elementIsInPlaylist(element) && (isWL || isPlaylists))
+
+  return enabled && (elementIsInNotification(element) || !isWatchLaterItem)
+}
 
 export const elementNeedsButton = (element: Element) => {
   if (elementIsAnchor(element)) {

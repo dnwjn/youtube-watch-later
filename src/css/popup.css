@@ -40,6 +40,10 @@ body {
   margin-bottom: 5px;
 }
 
+.content .title.spacing {
+  margin-top: 10px;
+}
+
 .content .instruction {
   color: #ccc;
   font-style: italic;

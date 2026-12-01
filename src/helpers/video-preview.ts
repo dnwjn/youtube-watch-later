@@ -3,7 +3,7 @@ import { useWatchLaterStore } from '~/store'
 // YouTube's hover-preview player. The wrapper has been renamed before
 // (`#video-preview-container` -> `#video-preview`), so match the stable custom
 // element as well.
-const PREVIEW_SELECTOR =
+export const PREVIEW_SELECTOR =
   'ytd-video-preview, #video-preview, #video-preview-container'
 
 // Feeds the store whether the pointer is over YouTube's hover-preview player.

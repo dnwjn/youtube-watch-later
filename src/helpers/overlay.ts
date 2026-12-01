@@ -3,6 +3,8 @@ import type { CSSProperties } from 'react'
 import { elementNeedsButton } from '~/helpers/matching'
 import { ButtonPosition } from '~/types'
 
+export const thumbnailSelector = 'ytd-thumbnail, yt-thumbnail-view-model'
+
 export const previewOverlayAnchorSelectors = [
   // General thumbnail cards
   'ytd-rich-item-renderer',
@@ -125,6 +127,21 @@ export const watchOverlayEviction = (
   }
 }
 
+// The thumbnail's box relative to its card (the overlay container's origin).
+export const computeThumbnailBox = (element: Element) => {
+  const cardRect = element.getBoundingClientRect()
+  const thumbnailRect =
+    element.querySelector(thumbnailSelector)?.getBoundingClientRect() ??
+    cardRect
+
+  return {
+    offsetX: thumbnailRect.left - cardRect.left,
+    offsetY: thumbnailRect.top - cardRect.top,
+    width: thumbnailRect.width,
+    height: thumbnailRect.height,
+  }
+}
+
 // Positions an overlay button within its card-aligned container. Measures the
 // thumbnail sub-element, not the whole card, so `right`/`bottom` resolve
 // correctly and the button doesn't land over the title/channel text.
@@ -132,18 +149,11 @@ export const computeOverlayButtonStyle = (
   element: Element,
   position: string,
 ): CSSProperties | undefined => {
-  const cardRect = element.getBoundingClientRect()
-  const thumbnail = element.querySelector(
-    'ytd-thumbnail, yt-thumbnail-view-model',
-  )
-  const thumbnailRect = thumbnail?.getBoundingClientRect() ?? cardRect
+  const { offsetX, offsetY, width, height } = computeThumbnailBox(element)
 
-  if (thumbnailRect.width <= 0 || thumbnailRect.height <= 0) {
+  if (width <= 0 || height <= 0) {
     return undefined
   }
-
-  const offsetX = thumbnailRect.left - cardRect.left
-  const offsetY = thumbnailRect.top - cardRect.top
 
   const isLeft =
     position === ButtonPosition.TopLeft ||
@@ -154,11 +164,11 @@ export const computeOverlayButtonStyle = (
   return {
     left: isLeft
       ? `${Math.round(offsetX + 5)}px`
-      : `${Math.max(5, Math.round(offsetX + thumbnailRect.width - 39))}px`,
+      : `${Math.max(5, Math.round(offsetX + width - 39))}px`,
     right: 'unset',
     top: isTop
       ? `${Math.round(offsetY + 4)}px`
-      : `${Math.max(4, Math.round(offsetY + thumbnailRect.height - 38))}px`,
+      : `${Math.max(4, Math.round(offsetY + height - 38))}px`,
     bottom: 'unset',
   }
 }

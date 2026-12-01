@@ -20,6 +20,8 @@ const watchedButtonSettingsKeys = [
   ButtonPositionContext.Sidebar,
   ButtonPositionContext.Notification,
   ButtonPositionContext.Endscreen,
+  'fullThumbnailTrigger',
+  'fullThumbnailModifier',
 ]
 
 const sendToBackground = async <T>(name: MessageName): Promise<T> => {

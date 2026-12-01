@@ -1,5 +1,9 @@
 import type { Settings } from '~/interfaces'
-import { ButtonPositionContext, buttonPositionDefault } from '~/types'
+import {
+  ButtonPositionContext,
+  buttonPositionDefault,
+  ThumbnailModifier,
+} from '~/types'
 
 import { getStored } from './storage'
 
@@ -30,4 +34,8 @@ export const readSettings = async (): Promise<Settings> => ({
   markNotificationsAsRead: (await getStored<boolean>(
     'markNotificationsAsRead',
   )) as boolean,
+  fullThumbnailTrigger:
+    (await getStored<boolean>('fullThumbnailTrigger')) ?? false,
+  fullThumbnailModifier:
+    (await getStored<string>('fullThumbnailModifier')) || ThumbnailModifier.Alt,
 })
