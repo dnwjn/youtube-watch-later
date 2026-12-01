@@ -1,5 +1,5 @@
 extName: "YouTube Watch Later"
-extDescription: "Voeg YouTube-video's met één klik toe aan je afspeellijst Later kijken."
+extDescription: "Voeg YouTube-video's met één klik toe aan je Later Bekijken afspeellijst."
 
 common:
   enabled: "Ingeschakeld"
@@ -15,7 +15,7 @@ popup:
     title: "Algemene instellingen"
     markRead:
       title: "Meldingen als gelezen markeren"
-      description: "Wanneer ingeschakeld worden meldingen als gelezen gemarkeerd zodra je ze aan Later kijken toevoegt."
+      description: "Wanneer ingeschakeld worden meldingen als gelezen gemarkeerd zodra je ze aan Later Bekijken toevoegt."
       scope: "Deze instelling geldt alleen voor de knop in het meldingenpaneel."
     logging:
       title: "Logboek"
@@ -78,7 +78,7 @@ buttonPosition:
 
 footer:
   craftedBy: "Gemaakt met ❤️ + 💻 + 🧠 door"
-  enjoying: "Bevalt dit kleine creatiefje?"
+  enjoying: "Bevalt deze kleine creatie?"
   free: "Het is gratis, en blijft het ook."
   thanks: "Maar als je bedankt wilt zeggen..."
   bmacAlt: "Trakteer me op een koffie"
@@ -94,10 +94,10 @@ whatsNew:
     fixed: "Opgelost"
 
 button:
-  add: "Toevoegen aan Later kijken"
-  adding: "Toevoegen aan Later kijken…"
-  added: "Toegevoegd aan Later kijken"
-  error: "Kan niet toevoegen aan Later kijken"
+  add: "Toevoegen aan Later Bekijken"
+  adding: "Toevoegen aan Later Bekijken…"
+  added: "Toegevoegd aan Later Bekijken"
+  error: "Kan niet toevoegen aan Later Bekijken"
 
 changelog:
   v0_7_0:
