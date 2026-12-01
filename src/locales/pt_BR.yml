@@ -100,7 +100,7 @@ button:
   error: "Não foi possível adicionar a Assistir mais tarde"
 
 changelog:
-  v0_7_0:
+  v1_0_0:
     new_1: "Adicionado suporte a 12 idiomas. Por padrão, a extensão segue o idioma do seu navegador."
     new_2: "Adicionada a configuração de idioma no popup, para você escolher o idioma da extensão."
   v0_6_3:

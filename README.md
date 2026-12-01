@@ -41,9 +41,9 @@ The following general settings can be configured:
 | Setting                    | Description                                                                                      | Default  | Notes                                                   | Since  |
 |----------------------------|--------------------------------------------------------------------------------------------------|----------|---------------------------------------------------------|--------|
 | Mark notifications as read | Allow notifications to be marked as read when you add those videos to your Watch Later playlist. | disabled | Only affects the button inside the notification drawer. |        |
-| Add by clicking the thumbnail | Add a video by clicking its thumbnail while holding a modifier key (`alt`, `ctrl`/`cmd`, `shift`) instead of opening it. Holding the key while hovering shows what a click will do. Choose `always` to make every thumbnail click add the video. | disabled | Ctrl/Cmd/Shift/Alt+click still opens the video when `always` is chosen. Only applies to thumbnail cards. | v0.7.0 |
+| Add by clicking the thumbnail | Add a video by clicking its thumbnail while holding a modifier key (`alt`, `ctrl`/`cmd`, `shift`) instead of opening it. Holding the key while hovering shows what a click will do. Choose `always` to make every thumbnail click add the video. | disabled | Ctrl/Cmd/Shift/Alt+click still opens the video when `always` is chosen. Only applies to thumbnail cards. | v1.0.0 |
 | Logging                    | Allow the extension to send logs to your console. Could be useful for debugging purposes.        | disabled |                                                         |        |
-| Language                   | Choose the language of the extension. See [Translations](#translations) for the available languages. | `auto`   | `auto` follows your browser language.                   | v0.7.0 |
+| Language                   | Choose the language of the extension. See [Translations](#translations) for the available languages. | `auto`   | `auto` follows your browser language.                   | v1.0.0 |
 | Open What's New on update  | Automatically open a new tab with the latest changes after an update.                            | enabled  |                                                         | v0.6.1 |
 
 ### Button

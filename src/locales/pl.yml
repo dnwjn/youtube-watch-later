@@ -100,7 +100,7 @@ button:
   error: "Nie udało się dodać do Do obejrzenia"
 
 changelog:
-  v0_7_0:
+  v1_0_0:
     new_1: "Dodano obsługę 12 języków. Domyślnie rozszerzenie używa języka przeglądarki."
     new_2: "Dodano ustawienie języka w oknie popup, aby można było samodzielnie wybrać język rozszerzenia."
   v0_6_3:

@@ -100,7 +100,7 @@ button:
   error: "Kan niet toevoegen aan Later Bekijken"
 
 changelog:
-  v0_7_0:
+  v1_0_0:
     new_1: "Ondersteuning voor 12 talen toegevoegd. Standaard volgt de extensie de taal van je browser."
     new_2: "Een taalinstelling toegevoegd aan de popup, zodat je zelf de taal van de extensie kunt kiezen."
   v0_6_3:
