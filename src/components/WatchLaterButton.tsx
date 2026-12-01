@@ -15,15 +15,10 @@ import {
   elementIsOnVideoDetailPage,
 } from '~/helpers/matching'
 import { computeOverlayButtonStyle } from '~/helpers/overlay'
-import { getButtonLabels, getSettings } from '~/helpers/system'
+import { getSettings } from '~/helpers/system'
+import useButtonLabels from '~/hooks/useButtonLabels'
 import useOverlayAlignmentGuard from '~/hooks/useOverlayAlignmentGuard'
-import type {
-  ButtonAnchor,
-  ButtonConfig,
-  ButtonLabels,
-  Settings,
-  YTData,
-} from '~/interfaces'
+import type { ButtonAnchor, ButtonConfig, Settings, YTData } from '~/interfaces'
 import { useWatchLaterStore } from '~/store'
 import {
   ButtonOpacity,
@@ -233,18 +228,7 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
 
   useOverlayAlignmentGuard(isOverlay, element, buttonRef)
 
-  const [labels, setLabels] = useState<ButtonLabels | null>(null)
-  useEffect(() => {
-    const loadLabels = () =>
-      getButtonLabels()
-        .then(setLabels)
-        .catch(() => {})
-
-    loadLabels()
-    window.addEventListener('ytwl-language-changed', loadLabels)
-
-    return () => window.removeEventListener('ytwl-language-changed', loadLabels)
-  }, [])
+  const labels = useButtonLabels()
 
   const label = labels
     ? {

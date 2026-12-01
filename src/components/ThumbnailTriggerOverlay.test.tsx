@@ -1,11 +1,20 @@
 import { act, render } from '@testing-library/react'
 import React from 'react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import ThumbnailTriggerOverlay from '~/components/ThumbnailTriggerOverlay'
 import type { YTData } from '~/interfaces'
 import { useWatchLaterStore } from '~/store'
 import { ThumbnailModifier } from '~/types'
+
+vi.mock('~/hooks/useButtonLabels', () => ({
+  default: () => ({
+    add: 'Add to Watch Later',
+    adding: 'Adding...',
+    added: 'Added to Watch Later',
+    error: 'Could not add to Watch Later',
+  }),
+}))
 
 const makeCard = () => {
   const card = document.createElement('ytd-rich-item-renderer')

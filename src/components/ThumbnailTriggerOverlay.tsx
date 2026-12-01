@@ -4,16 +4,10 @@ import WatchLaterIcon from '~/components/WatchLaterIcon'
 import { getVideoId } from '~/helpers/extracting'
 import { elementCanAddVideo } from '~/helpers/matching'
 import { computeThumbnailBox } from '~/helpers/overlay'
+import useButtonLabels from '~/hooks/useButtonLabels'
 import type { ButtonAnchor } from '~/interfaces'
 import { useWatchLaterStore } from '~/store'
 import { ButtonStatus, ThumbnailModifier } from '~/types'
-
-const labels: Record<number, string> = {
-  [ButtonStatus.Default]: 'Add to Watch Later',
-  [ButtonStatus.Loading]: 'Adding...',
-  [ButtonStatus.Success]: 'Added to Watch Later',
-  [ButtonStatus.Error]: 'Could not add, try again',
-}
 
 // Dims the hovered thumbnail while the trigger modifier is held, so it is
 // clear a click will add the video instead of opening it. Purely visual
@@ -21,6 +15,7 @@ const labels: Record<number, string> = {
 // `watchThumbnailTrigger`.
 const ThumbnailTriggerOverlay = ({ anchor }: { anchor: ButtonAnchor }) => {
   const { element } = anchor
+  const labels = useButtonLabels()
 
   const active = useWatchLaterStore(
     (state) =>
@@ -63,6 +58,14 @@ const ThumbnailTriggerOverlay = ({ anchor }: { anchor: ButtonAnchor }) => {
   else if (isErrored) status = ButtonStatus.Error
   else if (isPending) status = ButtonStatus.Loading
 
+  const label = labels
+    ? {
+        [ButtonStatus.Loading]: labels.adding,
+        [ButtonStatus.Success]: labels.added,
+        [ButtonStatus.Error]: labels.error,
+      }[status] || labels.add
+    : undefined
+
   const classes = ['trigger-overlay']
   if (status === ButtonStatus.Success) classes.push('success')
   if (status === ButtonStatus.Error) classes.push('error')
@@ -79,7 +82,7 @@ const ThumbnailTriggerOverlay = ({ anchor }: { anchor: ButtonAnchor }) => {
       <div className="trigger-overlay-icon">
         <WatchLaterIcon status={status} />
       </div>
-      <span className="trigger-overlay-label">{labels[status]}</span>
+      <span className="trigger-overlay-label">{label}</span>
     </div>
   )
 }

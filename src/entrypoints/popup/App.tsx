@@ -21,7 +21,6 @@ const thumbnailModifiers = [
   { value: ThumbnailModifier.Alt, label: 'Alt / Option' },
   { value: ThumbnailModifier.Ctrl, label: 'Ctrl / Cmd' },
   { value: ThumbnailModifier.Shift, label: 'Shift' },
-  { value: ThumbnailModifier.Always, label: 'Always' },
 ]
 
 const Popup = () => {
@@ -118,34 +117,44 @@ const Popup = () => {
         </div>
 
         <div className="setting">
-          <h3 className="title">Add by clicking the thumbnail</h3>
+          <h3 className="title">{t('popup.general.thumbnailTrigger.title')}</h3>
 
           <button
             className="button"
             onClick={() => setFullThumbnailTrigger(!fullThumbnailTrigger)}>
             <div className="default">
               <span className="status">
-                {fullThumbnailTrigger ? 'Enabled' : 'Disabled'}
+                {fullThumbnailTrigger
+                  ? t('common.enabled')
+                  : t('common.disabled')}
               </span>
             </div>
             <div className="hover">
               <span className="status">
-                {fullThumbnailTrigger ? 'Disable' : 'Enable'}
+                {fullThumbnailTrigger
+                  ? t('common.disable')
+                  : t('common.enable')}
               </span>
             </div>
           </button>
 
           <p className="instruction spacing">
-            When enabled, clicking a thumbnail while holding the modifier key
-            adds the video to Watch Later instead of opening it. Hovering a
-            thumbnail while holding the key shows what a click will do.
+            {t('popup.general.thumbnailTrigger.description')}
           </p>
 
           {fullThumbnailTrigger && (
             <>
-              <h3 className="title spacing">Modifier key</h3>
+              <h3 className="title spacing">
+                {t('popup.general.thumbnailTrigger.modifier')}
+              </h3>
 
-              {thumbnailModifiers.map(({ value, label }) => (
+              {[
+                ...thumbnailModifiers,
+                {
+                  value: ThumbnailModifier.Always,
+                  label: t('popup.button.visibility.always'),
+                },
+              ].map(({ value, label }) => (
                 <button
                   key={value}
                   className="button w-half"
@@ -155,16 +164,16 @@ const Popup = () => {
                     <span className="status">{label}</span>
                   </div>
                   <div className="hover">
-                    <span className="status">Change to {label}</span>
+                    <span className="status">
+                      {t('popup.general.thumbnailTrigger.choose')}
+                    </span>
                   </div>
                 </button>
               ))}
 
               {fullThumbnailModifier === ThumbnailModifier.Always && (
                 <p className="instruction spacing">
-                  With "Always", every click on a thumbnail adds the video, so
-                  it can no longer be opened by clicking it. Hold Ctrl, Cmd,
-                  Shift or Alt to open it normally.
+                  {t('popup.general.thumbnailTrigger.alwaysWarning')}
                 </p>
               )}
             </>

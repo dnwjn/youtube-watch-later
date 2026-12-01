@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "Open What's New on update"
       description: "When enabled, a new tab with the latest changes opens automatically after an update."
+    thumbnailTrigger:
+      title: "Add by clicking the thumbnail"
+      description: "When enabled, clicking a thumbnail while holding the modifier key adds the video to Watch Later instead of opening it. Hovering a thumbnail while holding the key shows what a click will do."
+      modifier: "Modifier key"
+      choose: "Choose"
+      alwaysWarning: 'With "Always", every click on a thumbnail adds the video, so it can no longer be opened by clicking it. Hold Ctrl, Cmd, Shift or Alt to open it normally.'
     language:
       title: "Language"
       auto: "Browser default"
@@ -103,6 +109,7 @@ changelog:
   v0_7_0:
     new_1: "Added support for 12 languages. By default, the extension follows your browser language."
     new_2: "Added a Language setting to the popup, so you can choose the extension's language yourself."
+    new_3: "Added an 'Add by clicking the thumbnail' setting. Hold a modifier key (Alt, Ctrl/Cmd or Shift) and click a thumbnail to add the video instead of opening it. Hovering with the key held shows what a click will do."
   v0_6_3:
     fixed_1: "Reduced unnecessary re-renders of the button by avoiding state updates that ran synchronously during render."
   v0_6_2:
