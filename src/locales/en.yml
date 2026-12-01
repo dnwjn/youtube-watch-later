@@ -95,7 +95,7 @@ whatsNew:
 
 button:
   add: "Add to Watch Later"
-  adding: "Adding to Watch Later…"
+  adding: "Adding to Watch Later..."
   added: "Added to Watch Later"
   error: "Could not add to Watch Later"
 
