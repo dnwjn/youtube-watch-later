@@ -103,6 +103,7 @@ changelog:
   v1_0_0:
     new_1: "Adicionado suporte a 12 idiomas. Por padrão, a extensão segue o idioma do seu navegador."
     new_2: "Adicionada a configuração de idioma no popup, para você escolher o idioma da extensão."
+    fixed_1: "Corrigido um problema em que o botão podia piscar ou desaparecer ao passar o mouse sobre ele enquanto a pré-visualização de vídeo do YouTube era reproduzida."
   v0_6_3:
     fixed_1: "Redução de renderizações desnecessárias do botão, evitando atualizações de estado que rodavam de forma síncrona durante a renderização."
   v0_6_2:

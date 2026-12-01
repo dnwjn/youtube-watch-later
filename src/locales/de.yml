@@ -103,6 +103,7 @@ changelog:
   v1_0_0:
     new_1: "Unterstützung für 12 Sprachen hinzugefügt. Standardmäßig folgt die Erweiterung der Sprache deines Browsers."
     new_2: "Eine Spracheinstellung im Popup hinzugefügt, mit der du die Sprache der Erweiterung selbst wählen kannst."
+    fixed_1: "Ein Problem behoben, bei dem die Schaltfläche flackern oder verschwinden konnte, wenn man mit der Maus darüberfuhr, während die Videovorschau von YouTube lief."
   v0_6_3:
     fixed_1: "Unnötige Neuberechnungen der Schaltfläche reduziert, indem Statusaktualisierungen vermieden werden, die synchron während des Renderns liefen."
   v0_6_2:

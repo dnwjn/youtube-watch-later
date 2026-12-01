@@ -103,6 +103,7 @@ changelog:
   v1_0_0:
     new_1: "Dodano obsługę 12 języków. Domyślnie rozszerzenie używa języka przeglądarki."
     new_2: "Dodano ustawienie języka w oknie popup, aby można było samodzielnie wybrać język rozszerzenia."
+    fixed_1: "Naprawiono problem, w którym przycisk mógł migać lub znikać po najechaniu na niego kursorem podczas odtwarzania podglądu wideo w YouTube."
   v0_6_3:
     fixed_1: "Ograniczono zbędne ponowne renderowanie przycisku, unikając aktualizacji stanu wykonywanych synchronicznie podczas renderowania."
   v0_6_2:

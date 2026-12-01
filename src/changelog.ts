@@ -21,7 +21,7 @@ export const changelog: ChangelogVersion[] = [
   {
     version: '1.0.0',
     date: '2026-12-01',
-    entries: { new: 3 },
+    entries: { new: 3, fixed: 1 },
   },
   {
     version: '0.6.3',

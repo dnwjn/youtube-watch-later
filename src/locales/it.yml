@@ -103,6 +103,7 @@ changelog:
   v1_0_0:
     new_1: "Aggiunto il supporto per 12 lingue. Per impostazione predefinita, l'estensione segue la lingua del browser."
     new_2: "Aggiunta un'impostazione della lingua nel popup, per scegliere tu stesso la lingua dell'estensione."
+    fixed_1: "Corretto un problema per cui il pulsante poteva sfarfallare o scomparire al passaggio del mouse durante la riproduzione dell'anteprima video di YouTube."
   v0_6_3:
     fixed_1: "Ridotti i rendering inutili del pulsante evitando aggiornamenti di stato eseguiti in modo sincrono durante il rendering."
   v0_6_2:
