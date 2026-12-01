@@ -100,7 +100,7 @@ button:
   error: "Daha Sonra İzle'ye eklenemedi"
 
 changelog:
-  v1_0_0:
+  v0_7_0:
     new_1: "12 dil desteği eklendi. Varsayılan olarak uzantı tarayıcınızın dilini kullanır."
     new_2: "Uzantının dilini kendiniz seçebilmeniz için açılır pencereye bir dil ayarı eklendi."
   v0_6_3:
