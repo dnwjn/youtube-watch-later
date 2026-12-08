@@ -203,7 +203,7 @@ importers:
         version: 4.7.1(prettier@3.9.6)
       '@testing-library/jest-dom':
         specifier: ^7.0.1
-        version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.5)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.11)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@18.3.1)(@types/react@18.3.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -211,8 +211,8 @@ importers:
         specifier: 0.3.9
         version: 0.3.9
       '@types/node':
-        specifier: 26.6.5
-        version: 26.6.5
+        specifier: 26.6.11
+        version: 26.6.11
       '@types/react':
         specifier: 18.3.12
         version: 18.3.12
@@ -221,16 +221,16 @@ importers:
         version: 18.3.1
       '@vitejs/plugin-react':
         specifier: ^6.0.5
-        version: 6.0.5(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+        version: 6.0.5(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@wxt-dev/auto-icons':
         specifier: ^1.1.2
-        version: 1.1.2(@types/node@26.6.5)(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 1.1.2(@types/node@26.6.11)(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))
       '@wxt-dev/i18n':
         specifier: ^0.2.8
-        version: 0.2.8(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 0.2.8(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))
       '@wxt-dev/module-react':
         specifier: ^1.2.2
-        version: 1.2.2(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 1.2.2(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))
       auto-changelog:
         specifier: ^2.7.0
         version: 2.7.0
@@ -257,10 +257,10 @@ importers:
         version: 8.71.2(eslint@10.10.0(jiti@2.7.0))(typescript@6.0.3)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.5)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.11)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       wxt:
         specifier: ^0.21.5
-        version: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -906,8 +906,8 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/node@26.6.5':
-    resolution: {integrity: sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/prop-types@15.7.15':
     resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
@@ -2775,7 +2775,7 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.5)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.11)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       '@adobe/css-tools': 4.5.0
       '@testing-library/dom': 10.4.1
@@ -2785,7 +2785,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@types/node@26.6.5)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.11)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@18.3.1)(@types/react@18.3.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
@@ -2825,7 +2825,7 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/node@26.6.5':
+  '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
 
@@ -2931,19 +2931,19 @@ snapshots:
       '@typescript-eslint/types': 8.71.2
       eslint-visitor-keys: 5.0.1
 
-  '@vitejs/plugin-react@6.0.5(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.0.5(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@vitest/mocker@5.1.2(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -2958,11 +2958,11 @@ snapshots:
 
   '@webext-core/match-patterns@2.0.0': {}
 
-  '@wxt-dev/auto-icons@1.1.2(@types/node@26.6.5)(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@wxt-dev/auto-icons@1.1.2(@types/node@26.6.11)(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       defu: 6.1.7
-      sharp: 0.35.5(@types/node@26.6.5)
-      wxt: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      sharp: 0.35.5(@types/node@26.6.11)
+      wxt: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@types/node'
 
@@ -2970,20 +2970,20 @@ snapshots:
     dependencies:
       '@types/har-format': 1.2.16
 
-  '@wxt-dev/i18n@0.2.8(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@wxt-dev/i18n@0.2.8(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       '@wxt-dev/browser': 0.3.7
       chokidar: 5.0.0
       confbox: 0.2.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      wxt: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      wxt: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
 
-  '@wxt-dev/module-react@1.2.2(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@wxt-dev/module-react@1.2.2(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
-      '@vitejs/plugin-react': 6.0.5(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
-      vite: 8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
-      wxt: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitejs/plugin-react': 6.0.5(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+      vite: 8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
+      wxt: 0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@rolldown/plugin-babel'
       - babel-plugin-react-compiler
@@ -3766,7 +3766,7 @@ snapshots:
 
   semver@7.8.5: {}
 
-  sharp@0.35.5(@types/node@26.6.5):
+  sharp@0.35.5(@types/node@26.6.11):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -3797,7 +3797,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.5
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
-      '@types/node': 26.6.5
+      '@types/node': 26.6.11
 
   shebang-command@2.0.0:
     dependencies:
@@ -3897,7 +3897,7 @@ snapshots:
 
   undici@8.10.2: {}
 
-  unimport@6.5.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)):
+  unimport@6.5.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       acorn: 8.18.0
       escape-string-regexp: 5.0.0
@@ -3911,7 +3911,7 @@ snapshots:
       scule: 1.3.0
       strip-literal: 4.0.0
       tinyglobby: 0.2.17
-      unplugin: 3.7.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      unplugin: 3.7.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       unplugin-utils: 0.3.2
     optionalDependencies:
       rolldown: 1.1.5
@@ -3931,7 +3931,7 @@ snapshots:
       pathe: 2.0.3
       picomatch: 4.0.7
 
-  unplugin@3.7.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin@3.7.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.0.1
@@ -3939,7 +3939,7 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       rolldown: 1.1.5
-      vite: 8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
   update-browserslist-db@1.2.3(browserslist@4.28.2):
     dependencies:
@@ -3951,7 +3951,7 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1):
+  vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.32.0
       picomatch: 4.0.7
@@ -3959,15 +3959,15 @@ snapshots:
       rolldown: 1.1.5
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.5
+      '@types/node': 26.6.11
       fsevents: 2.3.3
       jiti: 2.7.0
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@26.6.5)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.11)(jsdom@30.1.0)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -3978,10 +3978,10 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 26.6.5
+      '@types/node': 26.6.11
       jsdom: 30.1.0
     transitivePeerDependencies:
       - msw
@@ -4028,7 +4028,7 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)):
+  wxt@0.21.5(eslint@10.10.0(jiti@2.7.0))(rolldown@1.1.5)(typescript@6.0.3)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@1natsu/wait-element': 5.0.0
       '@aklinker1/rollup-plugin-visualizer': 5.12.0
@@ -4057,8 +4057,8 @@ snapshots:
       tiny-open: 1.3.0
       tinyexec: 1.3.0
       tinyglobby: 0.2.17
-      unimport: 6.5.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))
-      vite: 8.1.5(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1)
+      unimport: 6.5.0(rolldown@1.1.5)(vite@8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+      vite: 8.1.5(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
     optionalDependencies:
       eslint: 10.10.0(jiti@2.7.0)
       typescript: 6.0.3
