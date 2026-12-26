@@ -40,7 +40,7 @@
     "@types/node": "26.6.11",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
-    "@vitejs/plugin-react": "^6.0.5",
+    "@vitejs/plugin-react": "^6.3.1",
     "@wxt-dev/auto-icons": "^1.1.2",
     "@wxt-dev/i18n": "^0.2.8",
     "@wxt-dev/module-react": "^1.2.2",
