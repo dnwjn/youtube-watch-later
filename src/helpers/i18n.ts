@@ -5,11 +5,13 @@ export type MessageKey = keyof GeneratedI18nStructure & string
 
 // Native names, so a user can find their language whatever the UI is set to.
 export const LANGUAGES = {
+  da: 'Dansk',
   de: 'Deutsch',
   en: 'English',
   es: 'Español',
   fr: 'Français',
   it: 'Italiano',
+  ja: '日本語',
   nl: 'Nederlands',
   pl: 'Polski',
   pt_BR: 'Português (Brasil)',
