@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react-dom": "19.3.1",
     "zustand": "5.0.15"
   },
   "devDependencies": {
@@ -39,7 +39,7 @@
     "@types/chrome": "0.3.10",
     "@types/node": "26.6.12",
     "@types/react": "18.3.12",
-    "@types/react-dom": "18.3.1",
+    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@wxt-dev/auto-icons": "^1.1.2",
     "@wxt-dev/i18n": "^0.2.8",
