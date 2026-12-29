@@ -17,6 +17,7 @@ import {
 import { computeOverlayButtonStyle } from '~/helpers/overlay'
 import { getSettings } from '~/helpers/system'
 import useButtonLabels from '~/hooks/useButtonLabels'
+import useNotificationMenuPresence from '~/hooks/useNotificationMenuPresence'
 import useOverlayAlignmentGuard from '~/hooks/useOverlayAlignmentGuard'
 import type { ButtonAnchor, ButtonConfig, Settings, YTData } from '~/interfaces'
 import { useWatchLaterStore } from '~/store'
@@ -104,6 +105,10 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
   const isInThumbnail = elementIsInThumbnail(element)
   const isInPlaylist = elementIsInPlaylist(element)
   const isInNotification = elementIsInNotification(element)
+  const notificationHasMenu = useNotificationMenuPresence(
+    isInNotification,
+    element,
+  )
   const isInEndscreenSuggested = elementIsInEndscreenSuggested(element)
   const isInModernEndscreenSuggested =
     elementIsInModernEndscreenSuggested(element)
@@ -152,8 +157,8 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
     if (isInNotification) {
       classes.push('in-notification')
 
-      if (element.offsetHeight < 100) {
-        classes.push('spaced')
+      if (notificationHasMenu) {
+        classes.push('below-menu')
       }
     }
     if (isInEndscreenSuggested) {
@@ -197,10 +202,10 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
     status,
     ytData?.clientTheme,
     buttonConfig,
-    element.offsetHeight,
     usesThumbnailButtonStyle,
     isInPlaylist,
     isInNotification,
+    notificationHasMenu,
     isInEndscreenSuggested,
     isInModernEndscreenSuggested,
     isOnVideoDetail,

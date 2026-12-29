@@ -12,6 +12,7 @@ import {
   elementIsInThumbnail,
   elementIsOnVideoDetailPage,
   elementNeedsButton,
+  notificationHasMenuButton,
 } from '~/helpers/matching'
 
 afterEach(() => {
@@ -223,5 +224,62 @@ describe('elementCanAddVideo', () => {
   it('is true for notifications even on Watch Later', () => {
     const el = document.createElement('ytd-notification-renderer')
     expect(elementCanAddVideo(el, WL, true)).toBe(true)
+  })
+})
+
+describe('notificationHasMenuButton', () => {
+  const notification = (menuHtml: string) => {
+    const element = document.createElement('ytd-notification-renderer')
+    element.innerHTML = menuHtml
+    return element
+  }
+
+  it('returns true when the three-dots button is present', () => {
+    const element = notification(
+      '<div id="menu"><ytd-menu-renderer><yt-icon-button id="button"><button></button></yt-icon-button></ytd-menu-renderer></div>',
+    )
+
+    expect(notificationHasMenuButton(element)).toBe(true)
+  })
+
+  it('returns false when there is no menu', () => {
+    expect(notificationHasMenuButton(notification('<a href="#"></a>'))).toBe(
+      false,
+    )
+  })
+
+  it('returns false when the menu has no button yet', () => {
+    const element = notification(
+      '<div id="menu"><ytd-menu-renderer></ytd-menu-renderer></div>',
+    )
+
+    expect(notificationHasMenuButton(element)).toBe(false)
+  })
+
+  it('returns false when the button sits in a hidden part of the menu', () => {
+    const element = notification(
+      '<div id="menu"><ytd-menu-renderer><yt-button-shape hidden><button></button></yt-button-shape></ytd-menu-renderer></div>',
+    )
+
+    expect(notificationHasMenuButton(element)).toBe(false)
+  })
+
+  it('returns false when the whole menu is hidden', () => {
+    const element = notification(
+      '<div id="menu" hidden><yt-icon-button><button></button></yt-icon-button></div>',
+    )
+
+    expect(notificationHasMenuButton(element)).toBe(false)
+  })
+
+  it('ignores hidden ancestors outside the notification', () => {
+    const wrapper = document.createElement('div')
+    wrapper.hidden = true
+    const element = notification(
+      '<div id="menu"><yt-icon-button><button></button></yt-icon-button></div>',
+    )
+    wrapper.appendChild(element)
+
+    expect(notificationHasMenuButton(element)).toBe(true)
   })
 })
