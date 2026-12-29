@@ -10,8 +10,16 @@ export const elementIsInThumbnail = (element: Element) =>
     'YTD-VIDEO-RENDERER',
   ].includes(element.tagName)
 
+const elementIsLockup = (element: Element) =>
+  element.classList.contains('yt-lockup-view-model') ||
+  element.classList.contains('ytLockupViewModelHost')
+
+// Playlist pages used to list `ytd-playlist-video-renderer`s, but YouTube is
+// moving them to the same lockup cards as the watch page sidebar.
 export const elementIsInPlaylist = (element: Element) =>
-  ['YTD-PLAYLIST-VIDEO-RENDERER'].includes(element.tagName)
+  element.tagName === 'YTD-PLAYLIST-VIDEO-RENDERER' ||
+  (elementIsLockup(element) &&
+    element.closest('ytd-browse[page-subtype="playlist"]') !== null)
 
 export const elementIsInNotification = (element: Element) =>
   ['YTD-NOTIFICATION-RENDERER'].includes(element.tagName)
@@ -35,8 +43,7 @@ export const elementIsInModernEndscreenSuggested = (element: Element) =>
   element.classList.contains('ytp-modern-videowall-still')
 
 export const elementIsInPlayerSuggested = (element: Element) =>
-  element.classList.contains('yt-lockup-view-model') ||
-  element.classList.contains('ytLockupViewModelHost')
+  elementIsLockup(element) && !elementIsInPlaylist(element)
 
 export const elementIsInMobilePlayerSuggested = (element: Element) =>
   element.classList.contains('media-item-menu')
