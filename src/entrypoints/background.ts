@@ -6,7 +6,26 @@ import type { MessageName } from '~/helpers/messaging'
 import { readSettings } from '~/helpers/settings'
 import { getStored, setStored } from '~/helpers/storage'
 import { readVisitorCookies } from '~/helpers/visitor-cookie'
-import { ButtonPosition, buttonPositionAllowed } from '~/types'
+import {
+  ButtonPosition,
+  ButtonPositionContext,
+  buttonPositionDefault,
+  buttonPositions,
+} from '~/types'
+
+// Locations that offered fewer corners when the legacy single position was
+// split per location. The migration still maps onto those, so users coming
+// from before that split get the same result as they always did.
+const legacyAllowed: Record<string, string[]> = {
+  [ButtonPositionContext.Notification]: [
+    ButtonPosition.TopRight,
+    ButtonPosition.BottomRight,
+  ],
+  [ButtonPositionContext.Endscreen]: [
+    ButtonPosition.TopLeft,
+    ButtonPosition.BottomLeft,
+  ],
+}
 
 const clampToAllowed = (position: string, allowed: string[]): string => {
   if (allowed.includes(position)) return position
@@ -31,12 +50,18 @@ const migrateButtonPosition = async () => {
   if (!legacyPosition) return
 
   await Promise.all(
-    Object.entries(buttonPositionAllowed).map(async ([context, allowed]) => {
+    Object.keys(buttonPositionDefault).map(async (context) => {
       const existing = await getStored<string>(context)
 
       if (existing) return
 
-      await setStored(context, clampToAllowed(legacyPosition, allowed))
+      await setStored(
+        context,
+        clampToAllowed(
+          legacyPosition,
+          legacyAllowed[context] ?? buttonPositions,
+        ),
+      )
     }),
   )
 }

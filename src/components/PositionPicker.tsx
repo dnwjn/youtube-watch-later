@@ -2,11 +2,10 @@ import React from 'react'
 
 import type { MessageKey } from '~/helpers/i18n'
 import useI18n from '~/hooks/useI18n'
-import { ButtonPosition } from '~/types'
+import { ButtonPosition, buttonPositions } from '~/types'
 
 interface Props {
   value: string
-  allowed: string[]
   onChange: (value: string) => void
 }
 
@@ -30,11 +29,11 @@ const cornerLabel = (position: string, t: (key: MessageKey) => string) => {
   }
 }
 
-const PositionPicker = ({ value, allowed, onChange }: Props) => {
+const PositionPicker = ({ value, onChange }: Props) => {
   const { t } = useI18n()
   return (
     <div className="position-picker">
-      {allowed.map((position) => (
+      {buttonPositions.map((position) => (
         <button
           key={position}
           type="button"

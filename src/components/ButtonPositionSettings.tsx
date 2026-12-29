@@ -3,11 +3,7 @@ import React from 'react'
 import PositionPicker from '~/components/PositionPicker'
 import useI18n from '~/hooks/useI18n'
 import useStorage from '~/hooks/useStorage'
-import {
-  buttonPositionAllowed,
-  ButtonPositionContext,
-  buttonPositionDefault,
-} from '~/types'
+import { ButtonPositionContext, buttonPositionDefault } from '~/types'
 
 const locations = [
   { context: ButtonPositionContext.Thumbnail, key: 'thumbnail' },
@@ -41,11 +37,7 @@ const LocationSetting = ({
       {isLoading ? (
         <div className="position-picker" />
       ) : (
-        <PositionPicker
-          value={position}
-          allowed={buttonPositionAllowed[context]}
-          onChange={setPosition}
-        />
+        <PositionPicker value={position} onChange={setPosition} />
       )}
 
       <p className="instruction spacing">{description}</p>

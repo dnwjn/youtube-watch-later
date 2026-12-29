@@ -66,6 +66,12 @@ yt-thumbnail-view-model:has(> #ytwl-shadow-container) {
     right: unset;
 }
 
+.watch-later-btn.in-endscreen-suggested.top-right,
+.watch-later-btn.in-endscreen-suggested.bottom-right {
+    left: unset;
+    right: 5px;
+}
+
 .watch-later-btn.in-endscreen-suggested.top-left,
 .watch-later-btn.in-endscreen-suggested.top-right {
     top: 4px;
@@ -154,13 +160,19 @@ yt-thumbnail-view-model:has(> #ytwl-shadow-container) {
 }
 
 .watch-later-btn.in-notification.top-left,
+.watch-later-btn.in-notification.bottom-left {
+    left: 10px;
+    right: unset;
+}
+
+.watch-later-btn.in-notification.top-left,
 .watch-later-btn.in-notification.top-right {
     top: 8px;
     bottom: unset;
 }
 
-/* Below the three-dots menu (8px top + 40px button), so it stays clickable. */
-.watch-later-btn.in-notification.below-menu.top-left,
+/* Below the three-dots menu (8px top + 40px button), so it stays clickable.
+   Only the top-right corner shares the menu's spot. */
 .watch-later-btn.in-notification.below-menu.top-right {
     top: 52px;
 }

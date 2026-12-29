@@ -1,12 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
 import {
+  computeOverlayButtonStyle,
   elementIsVisible,
   getOverlayAnchorElements,
   mutationsAffectOverlayAnchors,
   previewOverlayAnchorSelector,
   removeNestedOverlayAnchors,
 } from '~/helpers/overlay'
+import { ButtonPosition } from '~/types'
 
 const setRect = (element: Element, rect: Partial<DOMRect>) => {
   element.getBoundingClientRect = () =>
@@ -164,5 +166,47 @@ describe('mutationsAffectOverlayAnchors', () => {
     const mutation = makeMutation({ removedNodes: fragment.childNodes })
 
     expect(mutationsAffectOverlayAnchors([mutation])).toBe(true)
+  })
+})
+
+describe('computeOverlayButtonStyle', () => {
+  // A sidebar card: the thumbnail sits on the left, title and menu beside it.
+  const addSidebarCard = () => {
+    const card = document.createElement('div')
+    card.className = 'yt-lockup-view-model'
+    const thumbnail = document.createElement('yt-thumbnail-view-model')
+    card.appendChild(thumbnail)
+    document.body.appendChild(card)
+
+    setRect(card, { left: 100, top: 200, width: 400, height: 94 })
+    setRect(thumbnail, { left: 100, top: 200, width: 168, height: 94 })
+
+    return card
+  }
+
+  it.each([
+    [ButtonPosition.TopLeft, '5px', '4px'],
+    [ButtonPosition.TopRight, '129px', '4px'],
+    [ButtonPosition.BottomLeft, '5px', '56px'],
+    [ButtonPosition.BottomRight, '129px', '56px'],
+  ])(
+    'places a %s button on the thumbnail, not the whole card',
+    (position, left, top) => {
+      expect(computeOverlayButtonStyle(addSidebarCard(), position)).toEqual({
+        left,
+        right: 'unset',
+        top,
+        bottom: 'unset',
+      })
+    },
+  )
+
+  it('returns undefined while the thumbnail has no size', () => {
+    const card = addSidebarCard()
+    setRect(card.querySelector('yt-thumbnail-view-model')!, {})
+
+    expect(
+      computeOverlayButtonStyle(card, ButtonPosition.TopRight),
+    ).toBeUndefined()
   })
 })

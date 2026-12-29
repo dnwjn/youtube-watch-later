@@ -105,8 +105,9 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
   const isInThumbnail = elementIsInThumbnail(element)
   const isInPlaylist = elementIsInPlaylist(element)
   const isInNotification = elementIsInNotification(element)
+  // Only the top-right corner shares its spot with the three-dots menu.
   const notificationHasMenu = useNotificationMenuPresence(
-    isInNotification,
+    isInNotification && buttonConfig.position === ButtonPosition.TopRight,
     element,
   )
   const isInEndscreenSuggested = elementIsInEndscreenSuggested(element)

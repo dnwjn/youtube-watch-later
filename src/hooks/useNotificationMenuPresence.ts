@@ -4,17 +4,15 @@ import { notificationHasMenuButton } from '~/helpers/matching'
 
 // Whether a notification shows YouTube's three-dots menu, so the button can
 // move below it instead of covering it. The menu can render (or be hidden)
-// after the button mounts, so it is watched rather than read once.
-const useNotificationMenuPresence = (
-  isInNotification: boolean,
-  element: Element,
-) => {
+// after the button mounts, so it is watched rather than read once. Only
+// watched while `enabled`, otherwise it reports no menu.
+const useNotificationMenuPresence = (enabled: boolean, element: Element) => {
   const [hasMenu, setHasMenu] = useState(
-    () => isInNotification && notificationHasMenuButton(element),
+    () => enabled && notificationHasMenuButton(element),
   )
 
   useEffect(() => {
-    if (!isInNotification) return
+    if (!enabled) return
 
     const update = () => setHasMenu(notificationHasMenuButton(element))
     update()
@@ -28,9 +26,9 @@ const useNotificationMenuPresence = (
     })
 
     return () => observer.disconnect()
-  }, [isInNotification, element])
+  }, [enabled, element])
 
-  return hasMenu
+  return enabled && hasMenu
 }
 
 export default useNotificationMenuPresence

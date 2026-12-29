@@ -64,7 +64,7 @@ describe('useNotificationMenuPresence', () => {
     expect(result.current).toBe(true)
   })
 
-  it('is always false outside notifications', async () => {
+  it('is always false while disabled', async () => {
     const element = createNotification()
     addMenuButton(element)
 
@@ -72,6 +72,20 @@ describe('useNotificationMenuPresence', () => {
       useNotificationMenuPresence(false, element),
     )
     await flush()
+
+    expect(result.current).toBe(false)
+  })
+
+  it('drops the menu once disabled, e.g. when moving off the top-right corner', () => {
+    const element = createNotification()
+    addMenuButton(element)
+    const { result, rerender } = renderHook(
+      ({ enabled }) => useNotificationMenuPresence(enabled, element),
+      { initialProps: { enabled: true } },
+    )
+    expect(result.current).toBe(true)
+
+    rerender({ enabled: false })
 
     expect(result.current).toBe(false)
   })
