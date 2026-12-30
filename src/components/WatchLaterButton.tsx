@@ -261,10 +261,8 @@ const WatchLaterButton = ({ anchor }: { anchor: ButtonAnchor }) => {
 
   const overlayButtonStyle = useMemo<React.CSSProperties | undefined>(
     () =>
-      isOverlay
-        ? computeOverlayButtonStyle(element, buttonConfig.position)
-        : undefined,
-    [buttonConfig.position, element, isOverlay],
+      isOverlay ? computeOverlayButtonStyle(buttonConfig.position) : undefined,
+    [buttonConfig.position, isOverlay],
   )
 
   const addVideo = async (event: React.MouseEvent<HTMLButtonElement>) => {
