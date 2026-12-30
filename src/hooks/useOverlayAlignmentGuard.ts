@@ -14,7 +14,7 @@ import { useEffect, type RefObject } from 'react'
 const useOverlayAlignmentGuard = (
   isOverlay: boolean,
   element: Element,
-  buttonRef: RefObject<HTMLButtonElement>,
+  buttonRef: RefObject<HTMLButtonElement | null>,
 ) => {
   useEffect(() => {
     if (!isOverlay) return

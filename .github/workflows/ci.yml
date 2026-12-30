@@ -8,6 +8,8 @@ on:
       - '**/*.ts'
       - '**/*.tsx'
       - 'src/locales/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
