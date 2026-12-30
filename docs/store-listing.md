@@ -29,10 +29,9 @@ The following button settings can be configured:
 (v0.6.0+) The button's position can be configured separately for each location it appears in, from its own subpage:
 
 - Grid videos, playlist videos, and endscreen suggestions can be set to 'top left', 'top right', 'bottom left', or 'bottom right'.
-- The player sidebar and old endscreen suggestions can be set to 'top left' or 'bottom left'.
-- Notifications can be set to 'top right' or 'bottom right'.
+- (v1.1.0+) The player sidebar, notifications, and old endscreen suggestions can also be set to any of these four corners.
 
-(v1.0.0+) The extension is available in English, German, Spanish, French, Italian, Dutch, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Turkish and Ukrainian. Help improve a translation or add your language on Weblate: https://hosted.weblate.org/engage/youtube-watch-later/
+(v1.0.0+) The extension is available in English, Danish, German, Spanish, French, Italian, Japanese, Dutch, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Turkish and Ukrainian. Help improve a translation or add your language on Weblate: https://hosted.weblate.org/engage/youtube-watch-later/
 
 ---
 

@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "Apri Novità dopo l'aggiornamento"
       description: "Se attivata, dopo un aggiornamento si apre automaticamente una nuova scheda con le ultime modifiche."
+    thumbnailTrigger:
+      title: "Aggiungi facendo clic sulla miniatura"
+      description: "Se attivata, facendo clic su una miniatura tenendo premuto il tasto modificatore il video viene aggiunto a Guarda più tardi invece di aprirsi. Passando il mouse su una miniatura con il tasto premuto vedi cosa farà il clic."
+      modifier: "Tasto modificatore"
+      choose: "Scegli"
+      alwaysWarning: "Con «Sempre», ogni clic su una miniatura aggiunge il video, che quindi non si può più aprire facendo clic. Tieni premuto Ctrl, Cmd, Shift o Alt per aprirlo normalmente."
     language:
       title: "Lingua"
       auto: "Predefinita del browser"
@@ -44,6 +50,8 @@ popup:
       halfChange: "Cambia in metà"
     position:
       title: "Posizione del pulsante"
+  more:
+    title: "Altre impostazioni"
   contact:
     title: "Contatti"
 
@@ -97,9 +105,17 @@ button:
   error: "Impossibile aggiungere a Guarda più tardi"
 
 changelog:
+  v1_1_0:
+    new_1: "Aggiunte le traduzioni in danese e giapponese."
+    new_2: "Ogni posizione del pulsante offre ora tutti e quattro gli angoli. Ad esempio, il pulsante nella barra laterale del lettore ora può stare a destra, così le etichette di SponsorBlock e il badge «Nuovo» di YouTube restano visibili."
+    improved_1: "Riorganizzato il popup: le impostazioni meno usate sono state spostate in sottopagine dedicate."
+    fixed_1: "Corretto un problema per cui il pulsante nel pannello delle notifiche copriva il menu a tre puntini di YouTube."
+    fixed_2: "Corretto un problema per cui i video nelle pagine delle playlist usavano la posizione e lo stile della barra laterale del lettore invece delle impostazioni della playlist."
+    fixed_3: "Corretto un problema per cui il pulsante poteva disallinearsi rispetto alla miniatura quando il layout della pagina cambiava."
   v1_0_0:
     new_1: "Aggiunto il supporto per 12 lingue. Per impostazione predefinita, l'estensione segue la lingua del browser."
     new_2: "Aggiunta un'impostazione della lingua nel popup, per scegliere tu stesso la lingua dell'estensione."
+    new_3: "Aggiunta l'impostazione «Aggiungi facendo clic sulla miniatura». Tieni premuto un tasto modificatore (Alt, Ctrl/Cmd o Shift) e fai clic su una miniatura per aggiungere il video invece di aprirlo. Passando il mouse con il tasto premuto vedi cosa farà il clic."
     fixed_1: "Corretto un problema per cui il pulsante poteva sfarfallare o scomparire al passaggio del mouse durante la riproduzione dell'anteprima video di YouTube."
   v0_6_3:
     fixed_1: "Ridotti i rendering inutili del pulsante evitando aggiornamenti di stato eseguiti in modo sincrono durante il rendering."

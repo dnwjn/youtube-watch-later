@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "„Neuigkeiten“ nach Update öffnen"
       description: "Wenn aktiviert, öffnet sich nach einem Update automatisch ein neuer Tab mit den neuesten Änderungen."
+    thumbnailTrigger:
+      title: "Durch Klick auf das Thumbnail hinzufügen"
+      description: "Wenn aktiviert, fügt ein Klick auf ein Thumbnail bei gedrückter Zusatztaste das Video zu „Später ansehen“ hinzu, statt es zu öffnen. Fährst du mit gedrückter Taste über ein Thumbnail, siehst du, was ein Klick bewirkt."
+      modifier: "Zusatztaste"
+      choose: "Auswählen"
+      alwaysWarning: "Mit „Immer“ fügt jeder Klick auf ein Thumbnail das Video hinzu, sodass es sich nicht mehr per Klick öffnen lässt. Halte Ctrl, Cmd, Shift oder Alt gedrückt, um es normal zu öffnen."
     language:
       title: "Sprache"
       auto: "Browser-Standard"
@@ -44,6 +50,8 @@ popup:
       halfChange: "Auf „Halb“ ändern"
     position:
       title: "Position der Schaltfläche"
+  more:
+    title: "Weitere Einstellungen"
   contact:
     title: "Kontakt"
 
@@ -97,9 +105,17 @@ button:
   error: "Konnte nicht zu „Später ansehen“ hinzugefügt werden"
 
 changelog:
+  v1_1_0:
+    new_1: "Dänische und japanische Übersetzung hinzugefügt."
+    new_2: "An jeder Stelle, an der die Schaltfläche erscheint, stehen jetzt alle vier Ecken zur Auswahl. Die Schaltfläche in der Seitenleiste des Players kann jetzt zum Beispiel rechts sitzen, sodass SponsorBlock-Labels und YouTubes „Neu“-Hinweis sichtbar bleiben."
+    improved_1: "Das Popup wurde neu geordnet: Seltener genutzte Einstellungen befinden sich jetzt auf eigenen Unterseiten."
+    fixed_1: "Ein Problem behoben, bei dem die Schaltfläche im Benachrichtigungsfenster das Drei-Punkte-Menü von YouTube verdeckte."
+    fixed_2: "Ein Problem behoben, bei dem Videos auf Playlist-Seiten die Position und Gestaltung der Seitenleiste des Players statt der Playlist-Einstellungen verwendeten."
+    fixed_3: "Ein Problem behoben, bei dem die Schaltfläche nicht mehr am Thumbnail ausgerichtet war, wenn sich das Seitenlayout verschob."
   v1_0_0:
     new_1: "Unterstützung für 12 Sprachen hinzugefügt. Standardmäßig folgt die Erweiterung der Sprache deines Browsers."
     new_2: "Eine Spracheinstellung im Popup hinzugefügt, mit der du die Sprache der Erweiterung selbst wählen kannst."
+    new_3: "Die Einstellung „Durch Klick auf das Thumbnail hinzufügen“ hinzugefügt. Halte eine Zusatztaste (Alt, Ctrl/Cmd oder Shift) gedrückt und klicke auf ein Thumbnail, um das Video hinzuzufügen, statt es zu öffnen. Fährst du mit gedrückter Taste darüber, siehst du, was ein Klick bewirkt."
     fixed_1: "Ein Problem behoben, bei dem die Schaltfläche flackern oder verschwinden konnte, wenn man mit der Maus darüberfuhr, während die Videovorschau von YouTube lief."
   v0_6_3:
     fixed_1: "Unnötige Neuberechnungen der Schaltfläche reduziert, indem Statusaktualisierungen vermieden werden, die synchron während des Renderns liefen."

@@ -1,1 +1,152 @@
 extName: "YouTube Watch Later"
+extDescription: "Føj YouTube-videoer til din Se senere-playliste med et enkelt klik."
+
+common:
+  enabled: "Slået til"
+  disabled: "Slået fra"
+  enable: "Slå til"
+  disable: "Slå fra"
+  back: "Tilbage"
+  logoAlt: "logo"
+
+popup:
+  title: "YouTube Watch Later"
+  general:
+    title: "Generelle indstillinger"
+    markRead:
+      title: "Markér notifikationer som læst"
+      description: "Når det er slået til, markeres notifikationer som læst, når du føjer dem til Se senere."
+      scope: "Denne indstilling påvirker kun knappen i notifikationspanelet."
+    logging:
+      title: "Logning"
+      description: "Når det er slået til, vises logs i konsollen."
+    whatsNew:
+      title: "Åbn Nyheder efter opdatering"
+      description: "Når det er slået til, åbnes en ny fane med de seneste ændringer automatisk efter en opdatering."
+    thumbnailTrigger:
+      title: "Tilføj ved at klikke på miniaturen"
+      description: "Når det er slået til, føjer et klik på en miniature, mens du holder ændringstasten nede, videoen til Se senere i stedet for at åbne den. Holder du markøren over en miniature med tasten nede, kan du se, hvad et klik vil gøre."
+      modifier: "Ændringstast"
+      choose: "Vælg"
+      alwaysWarning: "Med “Altid” føjer hvert klik på en miniature videoen til, så den ikke længere kan åbnes ved at klikke på den. Hold Ctrl, Cmd, Shift eller Alt nede for at åbne den normalt."
+    language:
+      title: "Sprog"
+      auto: "Browserens standard"
+      description: "Vælg udvidelsens sprog. Som standard følger den din browser."
+  button:
+    title: "Knapindstillinger"
+    scope: "Disse indstillinger påvirker ikke knappen i videoafspillerens kontroller eller i foreslåede videoer på mobil."
+    visibility:
+      title: "Knappens synlighed"
+      always: "Altid"
+      alwaysChange: "Skift til altid"
+      hover: "Ved hover"
+      hoverChange: "Skift til ved hover"
+    opacity:
+      title: "Knappens gennemsigtighed"
+      full: "Fuld"
+      fullChange: "Skift til fuld"
+      half: "Halv"
+      halfChange: "Skift til halv"
+    position:
+      title: "Knappens placering"
+  more:
+    title: "Flere indstillinger"
+  contact:
+    title: "Kontakt"
+
+buttonPosition:
+  title: "Knappens placering"
+  corner:
+    topLeft: "Øverst til venstre"
+    topRight: "Øverst til højre"
+    bottomLeft: "Nederst til venstre"
+    bottomRight: "Nederst til højre"
+  thumbnail:
+    label: "Videoer i gitter"
+    description: "Videoer på forsiden, kanalsider og i søgeresultater."
+  playlist:
+    label: "Videoer i playlister"
+    description: "Videoer på en playlisteside."
+  endscreenModern:
+    label: "Forslag på slutskærmen"
+    description: "Foreslåede videoer, der vises i et gitter, når en video slutter."
+  sidebar:
+    label: "Afspillerens sidepanel"
+    description: "Foreslåede videoer, der vises ved siden af videoafspilleren."
+  notification:
+    label: "Notifikationer"
+    description: "Videoer i notifikationspanelet."
+  endscreen:
+    label: "Forslag på den gamle slutskærm"
+    description: "Foreslåede videoer i det ældre layout for slutskærmen."
+
+footer:
+  craftedBy: "Lavet med ❤️ + 💻 + 🧠 af"
+  enjoying: "Kan du lide denne lille kreation?"
+  free: "Den er gratis, og det vil den altid være."
+  thanks: "Men hvis du har lyst til at sige tak..."
+  bmacAlt: "Giv mig en kop kaffe"
+  version: "Version:"
+  whatsNew: "Nyheder"
+
+whatsNew:
+  title: "Nyheder i YouTube Watch Later"
+  subtitle: "De vigtigste ændringer står herunder."
+  type:
+    new: "Nyt"
+    improved: "Forbedret"
+    fixed: "Rettet"
+
+button:
+  add: "Føj til Se senere"
+  adding: "Føjer til Se senere..."
+  added: "Føjet til Se senere"
+  error: "Kunne ikke føje til Se senere"
+
+changelog:
+  v1_1_0:
+    new_1: "Tilføjet danske og japanske oversættelser."
+    new_2: "Alle steder, hvor knappen vises, kan den nu placeres i alle fire hjørner. Knappen i afspillerens sidepanel kan for eksempel nu sidde til højre, så SponsorBlock-mærkater og YouTubes “Ny”-mærke forbliver synlige."
+    improved_1: "Popuppen er blevet omorganiseret: Mindre brugte indstillinger er flyttet til deres egne undersider."
+    fixed_1: "Rettet et problem, hvor knappen i notifikationspanelet dækkede YouTubes menu med tre prikker."
+    fixed_2: "Rettet et problem, hvor videoer på playlistesider brugte placeringen og stilen fra afspillerens sidepanel i stedet for playlisteindstillingerne."
+    fixed_3: "Rettet et problem, hvor knappen kunne komme ud af trit med miniaturen, når sidens layout ændrede sig."
+  v1_0_0:
+    new_1: "Tilføjet understøttelse af 12 sprog. Som standard følger udvidelsen din browsers sprog."
+    new_2: "Tilføjet en sprogindstilling i popuppen, så du selv kan vælge udvidelsens sprog."
+    new_3: "Tilføjet indstillingen “Tilføj ved at klikke på miniaturen”. Hold en ændringstast (Alt, Ctrl/Cmd eller Shift) nede, og klik på en miniature for at tilføje videoen i stedet for at åbne den. Holder du markøren over med tasten nede, kan du se, hvad et klik vil gøre."
+    fixed_1: "Rettet et problem, hvor knappen kunne flimre eller forsvinde, når du holdt markøren over den, mens YouTubes videoeksempel blev afspillet."
+  v0_6_3:
+    fixed_1: "Færre unødvendige gengivelser af knappen ved at undgå tilstandsopdateringer, der kørte synkront under gengivelsen."
+  v0_6_2:
+    fixed_1: "Rettet et problem, hvor udvidelsen kunne gøre siden langsommere, jo længere du browsede, ved at fjerne en overflødig opdateringsløkke for knappen."
+  v0_6_1:
+    new_1: "Tilføjet indstillingen “Åbn Nyheder efter opdatering”, så du kan styre, om denne fane åbnes automatisk efter en opdatering."
+  v0_6_0:
+    new_1: "Tilføjet flere placeringsmuligheder for knappen, herunder nederst til venstre og nederst til højre."
+    new_2: "Tilføjet et link til denne Nyheder-fane i popuppens bundtekst, så du altid kan se de seneste ændringer i stedet for kun én gang pr. opdatering."
+    improved_1: "Knappen vises nu først, når dine indstillinger er indlæst, så den ikke kort blinker på den forkerte placering."
+    improved_2: "Placeringsindstillingerne er flyttet til deres egen underside og træder nu i kraft med det samme, uden at siden skal genindlæses."
+    improved_3: "Mindre skriftstørrelser og en begrænset højde på popuppen giver et mere kompakt udseende."
+    fixed_1: "Rettet et problem, hvor knappen kunne holde op med at virke, hvis den primære cookie manglede, ved at falde tilbage på dens 1st-party- og 3rd-party-varianter."
+    fixed_2: "Rettet, at knappen forsvandt eller blinkede, når du holdt markøren over eksempler på miniaturer."
+  v0_5_3:
+    fixed_1: "Rettet et problem, hvor knappen ikke blev vist på de foreslåede videoer til højre for videoafspilleren."
+  v0_5_2:
+    fixed_1: "Rettet et problem i Firefox, hvor knappen ikke virkede sammen med udvidelsen Multi-Account Containers."
+  v0_5_1:
+    new_1: "Tilføjet denne Nyheder-fane (hej!), så du kan holde dig orienteret om de vigtigste ændringer."
+  v0_5_0:
+    new_1: "Tilføjet knappen til de foreslåede videoer på afspillersiden, ved siden af (computer) og under (mobil) afspilleren."
+    improved_1: "Knappen er nu rund, så den passer bedre til YouTubes design."
+  v0_4_2:
+    fixed_1: "Rettet et problem, hvor knappen ikke altid var synlig."
+    fixed_2: "Rettet et problem, hvor farverne ikke passede til tilpassede temaer."
+  v0_4_0:
+    new_1: "Tilføjet knappen til de foreslåede videoer på den moderne slutskærm."
+    new_2: "Tilføjet knappen til shorts."
+  v0_3_0:
+    new_1: "Tilføjet knappen til videoafspillerens kontroller ved siden af like/dislike-knapperne."
+  v0_2_0:
+    new_1: "Tilføjet knappen til de foreslåede videoer på den klassiske slutskærm."

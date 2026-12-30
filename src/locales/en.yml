@@ -105,6 +105,13 @@ button:
   error: "Could not add to Watch Later"
 
 changelog:
+  v1_1_0:
+    new_1: "Added Danish and Japanese translations."
+    new_2: "Every button location now offers all four corners. For example, the player sidebar button can now sit on the right, so SponsorBlock labels and YouTube's 'New' badge stay visible."
+    improved_1: "Reorganised the popup: less-used settings moved to their own sub-pages."
+    fixed_1: "Fixed an issue where the button in the notification drawer covered YouTube's three-dots menu."
+    fixed_2: "Fixed an issue where videos on playlist pages used the position and styling of the player sidebar instead of the playlist settings."
+    fixed_3: "Fixed an issue where the button could end up misaligned with the thumbnail when the page layout shifted."
   v1_0_0:
     new_1: "Added support for 12 languages. By default, the extension follows your browser language."
     new_2: "Added a Language setting to the popup, so you can choose the extension's language yourself."

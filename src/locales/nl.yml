@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "Wat is er nieuw openen bij update"
       description: "Wanneer ingeschakeld opent na een update automatisch een nieuw tabblad met de laatste wijzigingen."
+    thumbnailTrigger:
+      title: "Toevoegen door op de miniatuur te klikken"
+      description: "Wanneer ingeschakeld voegt een klik op een miniatuur terwijl je de aanpassingstoets ingedrukt houdt de video toe aan Later Bekijken, in plaats van hem te openen. Als je met de toets ingedrukt een miniatuur aanwijst, zie je wat een klik doet."
+      modifier: "Aanpassingstoets"
+      choose: "Kiezen"
+      alwaysWarning: "Met 'Altijd' voegt elke klik op een miniatuur de video toe, waardoor je hem niet meer kunt openen door erop te klikken. Houd Ctrl, Cmd, Shift of Alt ingedrukt om hem normaal te openen."
     language:
       title: "Taal"
       auto: "Browserstandaard"
@@ -44,6 +50,8 @@ popup:
       halfChange: "Wijzig naar half"
     position:
       title: "Positie van de knop"
+  more:
+    title: "Meer instellingen"
   contact:
     title: "Contact"
 
@@ -97,9 +105,17 @@ button:
   error: "Kan niet toevoegen aan Later Bekijken"
 
 changelog:
+  v1_1_0:
+    new_1: "Deense en Japanse vertalingen toegevoegd."
+    new_2: "Elke locatie van de knop biedt nu alle vier de hoeken. De knop in de zijbalk van de speler kan nu bijvoorbeeld rechts staan, zodat de labels van SponsorBlock en het 'Nieuw'-label van YouTube zichtbaar blijven."
+    improved_1: "De popup is opnieuw ingedeeld: minder gebruikte instellingen staan nu op hun eigen subpagina's."
+    fixed_1: "Een probleem opgelost waarbij de knop in het meldingenpaneel het menu met de drie puntjes van YouTube bedekte."
+    fixed_2: "Een probleem opgelost waarbij video's op afspeellijstpagina's de positie en opmaak van de zijbalk van de speler gebruikten in plaats van de instellingen voor afspeellijsten."
+    fixed_3: "Een probleem opgelost waarbij de knop niet meer goed op de miniatuur uitgelijnd kon zijn wanneer de indeling van de pagina verschoof."
   v1_0_0:
     new_1: "Ondersteuning voor 12 talen toegevoegd. Standaard volgt de extensie de taal van je browser."
     new_2: "Een taalinstelling toegevoegd aan de popup, zodat je zelf de taal van de extensie kunt kiezen."
+    new_3: "Een instelling 'Toevoegen door op de miniatuur te klikken' toegevoegd. Houd een aanpassingstoets (Alt, Ctrl/Cmd of Shift) ingedrukt en klik op een miniatuur om de video toe te voegen in plaats van hem te openen. Als je met de toets ingedrukt een miniatuur aanwijst, zie je wat een klik doet."
     fixed_1: "Een probleem opgelost waarbij de knop kon flikkeren of verdwijnen wanneer je er met de muis overheen ging terwijl de videovoorvertoning van YouTube werd afgespeeld."
   v0_6_3:
     fixed_1: "Onnodige herrenders van de knop verminderd door statusupdates te vermijden die synchroon tijdens het renderen liepen."

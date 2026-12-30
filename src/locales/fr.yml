@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "Ouvrir Nouveautés après une mise à jour"
       description: "Si cette option est activée, un nouvel onglet avec les dernières modifications s'ouvre automatiquement après une mise à jour."
+    thumbnailTrigger:
+      title: "Ajouter en cliquant sur la miniature"
+      description: "Si cette option est activée, cliquer sur une miniature en maintenant la touche de modification ajoute la vidéo à À regarder plus tard au lieu de l'ouvrir. Survoler une miniature en maintenant la touche indique ce que fera un clic."
+      modifier: "Touche de modification"
+      choose: "Choisir"
+      alwaysWarning: "Avec « Toujours », chaque clic sur une miniature ajoute la vidéo, qui ne peut donc plus être ouverte d'un clic. Maintenez Ctrl, Cmd, Shift ou Alt pour l'ouvrir normalement."
     language:
       title: "Langue"
       auto: "Par défaut du navigateur"
@@ -44,6 +50,8 @@ popup:
       halfChange: "Passer à moitié"
     position:
       title: "Position du bouton"
+  more:
+    title: "Plus de paramètres"
   contact:
     title: "Contact"
 
@@ -97,9 +105,17 @@ button:
   error: "Impossible d'ajouter à À regarder plus tard"
 
 changelog:
+  v1_1_0:
+    new_1: "Ajout des traductions en danois et en japonais."
+    new_2: "Chaque emplacement du bouton propose désormais les quatre coins. Par exemple, le bouton de la barre latérale du lecteur peut maintenant se placer à droite, pour que les étiquettes de SponsorBlock et le badge « Nouveau » de YouTube restent visibles."
+    improved_1: "Réorganisation de la popup : les paramètres les moins utilisés ont été déplacés vers leurs propres sous-pages."
+    fixed_1: "Correction d'un problème où le bouton du panneau des notifications masquait le menu à trois points de YouTube."
+    fixed_2: "Correction d'un problème où les vidéos des pages de playlist utilisaient la position et le style de la barre latérale du lecteur au lieu des paramètres de playlist."
+    fixed_3: "Correction d'un problème où le bouton pouvait se décaler par rapport à la miniature lorsque la mise en page changeait."
   v1_0_0:
     new_1: "Ajout de la prise en charge de 12 langues. Par défaut, l'extension suit la langue de votre navigateur."
     new_2: "Ajout d'un paramètre de langue dans la popup pour choisir vous-même la langue de l'extension."
+    new_3: "Ajout du paramètre « Ajouter en cliquant sur la miniature ». Maintenez une touche de modification (Alt, Ctrl/Cmd ou Shift) et cliquez sur une miniature pour ajouter la vidéo au lieu de l'ouvrir. Survoler avec la touche maintenue indique ce que fera un clic."
     fixed_1: "Correction d'un problème où le bouton pouvait clignoter ou disparaître au survol pendant la lecture de l'aperçu vidéo de YouTube."
   v0_6_3:
     fixed_1: "Réduction des rendus inutiles du bouton en évitant les mises à jour d'état exécutées de façon synchrone pendant le rendu."

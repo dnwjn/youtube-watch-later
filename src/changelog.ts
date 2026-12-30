@@ -19,6 +19,11 @@ export interface ChangelogVersion {
 // 3. Make sure the version string matches package.json
 export const changelog: ChangelogVersion[] = [
   {
+    version: '1.1.0',
+    date: '2026-12-30',
+    entries: { new: 2, improved: 1, fixed: 3 },
+  },
+  {
     version: '1.0.0',
     date: '2026-12-01',
     entries: { new: 3, fixed: 1 },
