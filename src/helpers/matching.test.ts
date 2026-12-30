@@ -17,7 +17,21 @@ import {
 
 afterEach(() => {
   window.history.pushState(null, '', '/')
+  document.body.innerHTML = ''
 })
+
+// YouTube's newer video card, as used in the watch page sidebar and on
+// playlist pages.
+const addLockupCard = (pageSubtype: string | null) => {
+  const browse = document.createElement('ytd-browse')
+  if (pageSubtype) browse.setAttribute('page-subtype', pageSubtype)
+  const card = document.createElement('div')
+  card.className = 'ytLockupViewModelHost'
+  browse.appendChild(card)
+  document.body.appendChild(browse)
+
+  return card
+}
 
 describe('elementIsAnchor', () => {
   it('returns true for an anchor element', () => {
@@ -50,6 +64,15 @@ describe('elementIsInPlaylist', () => {
         document.createElement('YTD-PLAYLIST-VIDEO-RENDERER'),
       ),
     ).toBe(true)
+  })
+
+  it('returns true for a lockup card on a playlist page', () => {
+    expect(elementIsInPlaylist(addLockupCard('playlist'))).toBe(true)
+  })
+
+  it('returns false for a lockup card on another page', () => {
+    expect(elementIsInPlaylist(addLockupCard('home'))).toBe(false)
+    expect(elementIsInPlaylist(addLockupCard(null))).toBe(false)
   })
 
   it('returns false otherwise', () => {
@@ -110,6 +133,10 @@ describe('elementIsInPlayerSuggested', () => {
     const el = document.createElement('div')
     el.classList.add('ytLockupViewModelHost')
     expect(elementIsInPlayerSuggested(el)).toBe(true)
+  })
+
+  it('returns false for a lockup card on a playlist page', () => {
+    expect(elementIsInPlayerSuggested(addLockupCard('playlist'))).toBe(false)
   })
 
   it('returns false otherwise', () => {
@@ -211,6 +238,10 @@ describe('elementCanAddVideo', () => {
     expect(elementCanAddVideo(el, WL, true)).toBe(false)
     expect(elementCanAddVideo(el, PLAYLISTS, true)).toBe(false)
     expect(elementCanAddVideo(el, HOME, true)).toBe(true)
+  })
+
+  it('is false for lockup cards on the Watch Later page', () => {
+    expect(elementCanAddVideo(addLockupCard('playlist'), WL, true)).toBe(false)
   })
 
   it('is false on the video detail buttons while playing from Watch Later', () => {
