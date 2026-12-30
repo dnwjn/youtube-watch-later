@@ -31,6 +31,7 @@ categories:
   - type: 'version-resolver'
     semver-increment: 'patch'
 change-template: '- $CHANGE_TITLE $CHANGE_REFERENCE (by $CHANGE_AUTHORS)'
+change-authors-exclude-merge-commits: true
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 template: |
   # What's changed
