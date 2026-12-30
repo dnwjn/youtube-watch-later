@@ -1,7 +1,8 @@
 html,
 body {
   width: 300px;
-  height: 600px;
+  /* Fit the page, so short sub-pages leave no gap; browsers cap popups at 600px. */
+  max-height: 600px;
   overflow-y: auto;
 }
 
@@ -52,6 +53,10 @@ body {
 
 .content .instruction.spacing {
   margin-top: 5px;
+}
+
+.content .setting.untitled {
+  padding-top: 12px;
 }
 
 .content .setting:not(:first-child) {
@@ -137,4 +142,24 @@ body {
 
 .dropdown-option.selected {
   font-weight: bold;
+}
+
+.settings-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.settings-link + .settings-link {
+  margin-top: 4px;
+}
+
+.settings-link .label {
+  flex: 1;
+  font-weight: bold;
+}
+
+.settings-link .value {
+  color: #ccc;
 }

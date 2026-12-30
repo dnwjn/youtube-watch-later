@@ -57,6 +57,12 @@ const ExtensionFooter = ({ showWhatsNew = false }: ExtensionFooterProps) => {
             </button>
           </>
         )}
+        {' | '}
+        <button
+          className="whats-new-link"
+          onClick={() => openTab('https://youtube-watch-later.com')}>
+          {t('popup.contact.title')}
+        </button>
       </div>
     </div>
   )

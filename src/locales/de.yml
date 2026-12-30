@@ -44,11 +44,8 @@ popup:
       halfChange: "Auf „Halb“ ändern"
     position:
       title: "Position der Schaltfläche"
-      link: "Einstellungen zur Position →"
   contact:
     title: "Kontakt"
-    description: "Hast du einen Vorschlag, ein Problem oder möchtest du einfach Danke sagen?"
-    website: "Website besuchen"
 
 buttonPosition:
   title: "Position der Schaltfläche"
