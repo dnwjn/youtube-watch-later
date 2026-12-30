@@ -44,11 +44,8 @@ popup:
       halfChange: "Yarım olarak değiştir"
     position:
       title: "Düğme konumu"
-      link: "Düğme konumu ayarları →"
   contact:
     title: "İletişim"
-    description: "Bir öneriniz, bir sorununuz mu var ya da sadece teşekkür etmek mi istiyorsunuz?"
-    website: "Web sitesini ziyaret et"
 
 buttonPosition:
   title: "Düğme konumu"

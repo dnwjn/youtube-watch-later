@@ -44,11 +44,8 @@ popup:
       halfChange: "Passer à moitié"
     position:
       title: "Position du bouton"
-      link: "Paramètres de position du bouton →"
   contact:
     title: "Contact"
-    description: "Vous avez une suggestion, un problème, ou vous voulez simplement dire merci ?"
-    website: "Visiter le site web"
 
 buttonPosition:
   title: "Position du bouton"

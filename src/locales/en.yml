@@ -50,11 +50,10 @@ popup:
       halfChange: "Change to half"
     position:
       title: "Button position"
-      link: "Button position settings →"
+  more:
+    title: "More settings"
   contact:
     title: "Contact"
-    description: "Do you have a suggestion, an issue, or do you just want to say thank you?"
-    website: "Visit website"
 
 buttonPosition:
   title: "Button position"

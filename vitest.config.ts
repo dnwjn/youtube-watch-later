@@ -15,6 +15,10 @@ export default defineConfig({
         replacement: path.resolve(__dirname, './src/test/i18n.ts'),
       },
       {
+        find: /^@root\/(.*)$/,
+        replacement: path.resolve(__dirname, '.') + '/$1',
+      },
+      {
         find: /^~(.*)$/,
         replacement: path.resolve(__dirname, './src') + '/$1',
       },

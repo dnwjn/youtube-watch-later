@@ -44,11 +44,8 @@ popup:
       halfChange: "Cambiar a media"
     position:
       title: "Posición del botón"
-      link: "Ajustes de posición del botón →"
   contact:
     title: "Contacto"
-    description: "¿Tienes una sugerencia, un problema o simplemente quieres dar las gracias?"
-    website: "Visitar el sitio web"
 
 buttonPosition:
   title: "Posición del botón"

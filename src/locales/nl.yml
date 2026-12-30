@@ -44,11 +44,8 @@ popup:
       halfChange: "Wijzig naar half"
     position:
       title: "Positie van de knop"
-      link: "Instellingen voor knoppositie →"
   contact:
     title: "Contact"
-    description: "Heb je een suggestie, een probleem, of wil je gewoon bedanken?"
-    website: "Bezoek de website"
 
 buttonPosition:
   title: "Positie van de knop"
