@@ -66,15 +66,15 @@ The position of the button can be configured separately for each location it app
 | Grid videos               | `top left`, `top right`, `bottom left`, `bottom right` | `top left`  |
 | Playlist videos           | `top left`, `top right`, `bottom left`, `bottom right` | `top left`  |
 | Endscreen suggestions     | `top left`, `top right`, `bottom left`, `bottom right` | `top left`  |
-| Player sidebar            | `top left`, `bottom left`                              | `top left`  |
-| Notifications             | `top right`, `bottom right`                            | `top right` |
-| Old endscreen suggestions | `top left`, `bottom left`                              | `top left`  |
+| Player sidebar            | `top left`, `top right`, `bottom left`, `bottom right` | `top left`  |
+| Notifications             | `top left`, `top right`, `bottom left`, `bottom right` | `top right` |
+| Old endscreen suggestions | `top left`, `top right`, `bottom left`, `bottom right` | `top left`  |
 
 ## Translations
 
 [![Translation status](https://hosted.weblate.org/widget/youtube-watch-later/extension/svg-badge.svg)](https://hosted.weblate.org/engage/youtube-watch-later/)
 
-The extension is available in English, German, Spanish, French, Italian, Dutch, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Turkish and Ukrainian. By default it follows your browser language, and you can pick another language in the popup.
+The extension is available in English, Danish, German, Spanish, French, Italian, Japanese, Dutch, Polish, Portuguese (Brazil), Portuguese (Portugal), Russian, Turkish and Ukrainian. By default it follows your browser language, and you can pick another language in the popup.
 
 Translations are managed on [Weblate][Weblate]. Help improve a translation or add your language there, rather than editing `src/locales/*.yml` directly. `src/locales/en.yml` is the source and is only changed through pull requests.
 
