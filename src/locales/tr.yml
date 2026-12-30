@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "Güncellemede Yenilikler'i aç"
       description: "Açıkken, güncellemeden sonra en son değişiklikleri içeren yeni bir sekme otomatik olarak açılır."
+    thumbnailTrigger:
+      title: "Küçük resme tıklayarak ekle"
+      description: "Açıkken, değiştirici tuşu basılı tutarak bir küçük resme tıklamak videoyu açmak yerine Daha Sonra İzle'ye ekler. Tuş basılıyken bir küçük resmin üzerine geldiğinizde tıklamanın ne yapacağını görürsünüz."
+      modifier: "Değiştirici tuş"
+      choose: "Seç"
+      alwaysWarning: "“Her zaman” seçiliyken bir küçük resme yapılan her tıklama videoyu ekler, bu nedenle video artık tıklanarak açılamaz. Normal şekilde açmak için Ctrl, Cmd, Shift veya Alt tuşunu basılı tutun."
     language:
       title: "Dil"
       auto: "Tarayıcı varsayılanı"
@@ -44,6 +50,8 @@ popup:
       halfChange: "Yarım olarak değiştir"
     position:
       title: "Düğme konumu"
+  more:
+    title: "Diğer ayarlar"
   contact:
     title: "İletişim"
 
@@ -97,9 +105,17 @@ button:
   error: "Daha Sonra İzle'ye eklenemedi"
 
 changelog:
+  v1_1_0:
+    new_1: "Danca ve Japonca çeviriler eklendi."
+    new_2: "Düğmenin göründüğü her konumda artık dört köşenin tamamı seçilebiliyor. Örneğin oynatıcı kenar çubuğundaki düğme artık sağda durabiliyor; böylece SponsorBlock etiketleri ve YouTube'un “Yeni” rozeti görünür kalıyor."
+    improved_1: "Açılır pencere yeniden düzenlendi: daha az kullanılan ayarlar kendi alt sayfalarına taşındı."
+    fixed_1: "Bildirim panelindeki düğmenin YouTube'un üç nokta menüsünü örtmesi sorunu düzeltildi."
+    fixed_2: "Oynatma listesi sayfalarındaki videoların, oynatma listesi ayarları yerine oynatıcı kenar çubuğunun konumunu ve stilini kullanması sorunu düzeltildi."
+    fixed_3: "Sayfa düzeni değiştiğinde düğmenin küçük resimle hizasının bozulabilmesi sorunu düzeltildi."
   v1_0_0:
     new_1: "12 dil desteği eklendi. Varsayılan olarak uzantı tarayıcınızın dilini kullanır."
     new_2: "Uzantının dilini kendiniz seçebilmeniz için açılır pencereye bir dil ayarı eklendi."
+    new_3: "“Küçük resme tıklayarak ekle” ayarı eklendi. Bir değiştirici tuşu (Alt, Ctrl/Cmd veya Shift) basılı tutup bir küçük resme tıklayarak videoyu açmak yerine ekleyebilirsiniz. Tuş basılıyken üzerine geldiğinizde tıklamanın ne yapacağını görürsünüz."
     fixed_1: "YouTube'un video önizlemesi oynatılırken düğmenin üzerine gelindiğinde düğmenin titremesi veya kaybolması sorunu düzeltildi."
   v0_6_3:
     fixed_1: "Oluşturma sırasında eşzamanlı çalışan durum güncellemeleri önlenerek düğmenin gereksiz yeniden oluşturulmaları azaltıldı."

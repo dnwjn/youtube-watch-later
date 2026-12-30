@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "Abrir Novidades ao atualizar"
       description: "Quando ativado, é aberto automaticamente um novo separador com as últimas alterações após uma atualização."
+    thumbnailTrigger:
+      title: "Adicionar ao clicar na miniatura"
+      description: "Quando ativado, clicar numa miniatura enquanto mantém premida a tecla modificadora adiciona o vídeo a Ver mais tarde em vez de o abrir. Passar o rato sobre uma miniatura com a tecla premida mostra o que o clique vai fazer."
+      modifier: "Tecla modificadora"
+      choose: "Escolher"
+      alwaysWarning: "Com “Sempre”, cada clique numa miniatura adiciona o vídeo, pelo que deixa de ser possível abri-lo com um clique. Mantenha premida Ctrl, Cmd, Shift ou Alt para o abrir normalmente."
     language:
       title: "Idioma"
       auto: "Predefinição do navegador"
@@ -44,6 +50,8 @@ popup:
       halfChange: "Mudar para metade"
     position:
       title: "Posição do botão"
+  more:
+    title: "Mais definições"
   contact:
     title: "Contacto"
 
@@ -97,9 +105,17 @@ button:
   error: "Não foi possível adicionar a Ver mais tarde"
 
 changelog:
+  v1_1_0:
+    new_1: "Adicionadas as traduções para dinamarquês e japonês."
+    new_2: "Todas as localizações do botão oferecem agora os quatro cantos. Por exemplo, o botão da barra lateral do leitor pode agora ficar à direita, para que as etiquetas do SponsorBlock e o distintivo “Novo” do YouTube continuem visíveis."
+    improved_1: "O popup foi reorganizado: as definições menos usadas foram movidas para subpáginas próprias."
+    fixed_1: "Corrigido um problema em que o botão no painel de notificações tapava o menu de três pontos do YouTube."
+    fixed_2: "Corrigido um problema em que os vídeos nas páginas de playlist usavam a posição e o estilo da barra lateral do leitor em vez das definições de playlist."
+    fixed_3: "Corrigido um problema em que o botão podia ficar desalinhado com a miniatura quando o esquema da página mudava."
   v1_0_0:
     new_1: "Adicionado suporte para 12 idiomas. Por predefinição, a extensão segue o idioma do seu navegador."
     new_2: "Adicionada a definição de idioma no popup, para escolher o idioma da extensão."
+    new_3: "Adicionada a definição “Adicionar ao clicar na miniatura”. Mantenha premida uma tecla modificadora (Alt, Ctrl/Cmd ou Shift) e clique numa miniatura para adicionar o vídeo em vez de o abrir. Passar o rato com a tecla premida mostra o que o clique vai fazer."
     fixed_1: "Corrigido um problema em que o botão podia piscar ou desaparecer ao passar o rato por cima dele enquanto a pré-visualização de vídeo do YouTube estava a ser reproduzida."
   v0_6_3:
     fixed_1: "Redução das renderizações desnecessárias do botão, evitando atualizações de estado que corriam de forma síncrona durante a renderização."

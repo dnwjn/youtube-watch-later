@@ -23,6 +23,12 @@ popup:
     whatsNew:
       title: "Otwieraj Co nowego po aktualizacji"
       description: "Gdy włączone, po aktualizacji automatycznie otwiera się nowa karta z najnowszymi zmianami."
+    thumbnailTrigger:
+      title: "Dodawaj kliknięciem miniatury"
+      description: "Gdy włączone, kliknięcie miniatury z wciśniętym klawiszem modyfikującym dodaje film do Do obejrzenia zamiast go otwierać. Po najechaniu na miniaturę z wciśniętym klawiszem zobaczysz, co zrobi kliknięcie."
+      modifier: "Klawisz modyfikujący"
+      choose: "Wybierz"
+      alwaysWarning: "Przy opcji „Zawsze” każde kliknięcie miniatury dodaje film, więc nie można go już otworzyć kliknięciem. Przytrzymaj Ctrl, Cmd, Shift lub Alt, aby otworzyć go normalnie."
     language:
       title: "Język"
       auto: "Domyślny przeglądarki"
@@ -44,6 +50,8 @@ popup:
       halfChange: "Zmień na połowę"
     position:
       title: "Położenie przycisku"
+  more:
+    title: "Więcej ustawień"
   contact:
     title: "Kontakt"
 
@@ -97,9 +105,17 @@ button:
   error: "Nie udało się dodać do Do obejrzenia"
 
 changelog:
+  v1_1_0:
+    new_1: "Dodano tłumaczenia na duński i japoński."
+    new_2: "W każdym miejscu, w którym pojawia się przycisk, można teraz wybrać każdy z czterech rogów. Na przykład przycisk w panelu bocznym odtwarzacza może teraz znajdować się po prawej stronie, dzięki czemu etykiety SponsorBlock i plakietka „Nowy” w YouTube pozostają widoczne."
+    improved_1: "Zmieniono układ okna popup: rzadziej używane ustawienia przeniesiono na osobne podstrony."
+    fixed_1: "Naprawiono problem, w którym przycisk w panelu powiadomień zasłaniał menu z trzema kropkami w YouTube."
+    fixed_2: "Naprawiono problem, w którym filmy na stronach playlist używały położenia i wyglądu z panelu bocznego odtwarzacza zamiast ustawień playlisty."
+    fixed_3: "Naprawiono problem, w którym przycisk mógł przestać być wyrównany z miniaturą po zmianie układu strony."
   v1_0_0:
     new_1: "Dodano obsługę 12 języków. Domyślnie rozszerzenie używa języka przeglądarki."
     new_2: "Dodano ustawienie języka w oknie popup, aby można było samodzielnie wybrać język rozszerzenia."
+    new_3: "Dodano ustawienie „Dodawaj kliknięciem miniatury”. Przytrzymaj klawisz modyfikujący (Alt, Ctrl/Cmd lub Shift) i kliknij miniaturę, aby dodać film zamiast go otwierać. Po najechaniu z wciśniętym klawiszem zobaczysz, co zrobi kliknięcie."
     fixed_1: "Naprawiono problem, w którym przycisk mógł migać lub znikać po najechaniu na niego kursorem podczas odtwarzania podglądu wideo w YouTube."
   v0_6_3:
     fixed_1: "Ograniczono zbędne ponowne renderowanie przycisku, unikając aktualizacji stanu wykonywanych synchronicznie podczas renderowania."
