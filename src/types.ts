@@ -39,38 +39,13 @@ export class ButtonPositionContext {
   static Endscreen = 'buttonPositionEndscreen'
 }
 
-export const buttonPositionAllowed: Record<string, string[]> = {
-  [ButtonPositionContext.Thumbnail]: [
-    ButtonPosition.TopLeft,
-    ButtonPosition.TopRight,
-    ButtonPosition.BottomLeft,
-    ButtonPosition.BottomRight,
-  ],
-  [ButtonPositionContext.Playlist]: [
-    ButtonPosition.TopLeft,
-    ButtonPosition.TopRight,
-    ButtonPosition.BottomLeft,
-    ButtonPosition.BottomRight,
-  ],
-  [ButtonPositionContext.EndscreenModern]: [
-    ButtonPosition.TopLeft,
-    ButtonPosition.TopRight,
-    ButtonPosition.BottomLeft,
-    ButtonPosition.BottomRight,
-  ],
-  [ButtonPositionContext.Sidebar]: [
-    ButtonPosition.TopLeft,
-    ButtonPosition.BottomLeft,
-  ],
-  [ButtonPositionContext.Notification]: [
-    ButtonPosition.TopRight,
-    ButtonPosition.BottomRight,
-  ],
-  [ButtonPositionContext.Endscreen]: [
-    ButtonPosition.TopLeft,
-    ButtonPosition.BottomLeft,
-  ],
-}
+// Every location offers every corner; users pick what suits them.
+export const buttonPositions = [
+  ButtonPosition.TopLeft,
+  ButtonPosition.TopRight,
+  ButtonPosition.BottomLeft,
+  ButtonPosition.BottomRight,
+]
 
 export const buttonPositionDefault: Record<string, string> = {
   [ButtonPositionContext.Thumbnail]: ButtonPosition.TopLeft,

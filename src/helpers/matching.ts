@@ -16,6 +16,18 @@ export const elementIsInPlaylist = (element: Element) =>
 export const elementIsInNotification = (element: Element) =>
   ['YTD-NOTIFICATION-RENDERER'].includes(element.tagName)
 
+// YouTube's three-dots menu in a notification. It hides parts of it with the
+// `hidden` attribute rather than removing them, so a button only counts when
+// no ancestor inside the notification is hidden. This is a DOM check, not a
+// layout check, so it also holds while the drawer is closed.
+export const notificationHasMenuButton = (element: Element) =>
+  Array.from(
+    element.querySelectorAll('#menu yt-icon-button, #menu button'),
+  ).some((button) => {
+    const hidden = button.closest('[hidden]')
+    return !hidden || !element.contains(hidden)
+  })
+
 export const elementIsInEndscreenSuggested = (element: Element) =>
   element.classList.contains('ytp-videowall-still')
 

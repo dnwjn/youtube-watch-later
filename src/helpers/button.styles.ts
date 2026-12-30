@@ -13,10 +13,6 @@ yt-thumbnail-view-model:has(> #ytwl-shadow-container) {
     position: relative;
 }
 
-#ytwl-shadow-container:has(.watch-later-btn.in-notification.spaced) {
-    margin-top: 60px;
-}
-
 .watch-later-btn {
     position: absolute;
     background-color: transparent;
@@ -68,6 +64,12 @@ yt-thumbnail-view-model:has(> #ytwl-shadow-container) {
 .watch-later-btn.in-endscreen-suggested {
     left: 5px;
     right: unset;
+}
+
+.watch-later-btn.in-endscreen-suggested.top-right,
+.watch-later-btn.in-endscreen-suggested.bottom-right {
+    left: unset;
+    right: 5px;
 }
 
 .watch-later-btn.in-endscreen-suggested.top-left,
@@ -153,13 +155,26 @@ yt-thumbnail-view-model:has(> #ytwl-shadow-container) {
 
 .watch-later-btn.in-notification {
     left: unset;
-    right: 10px;
+    /* Centered in the column of YouTube's 40px three-dots menu. */
+    right: 11px;
+}
+
+.watch-later-btn.in-notification.top-left,
+.watch-later-btn.in-notification.bottom-left {
+    left: 10px;
+    right: unset;
 }
 
 .watch-later-btn.in-notification.top-left,
 .watch-later-btn.in-notification.top-right {
     top: 8px;
     bottom: unset;
+}
+
+/* Below the three-dots menu (8px top + 40px button), so it stays clickable.
+   Only the top-right corner shares the menu's spot. */
+.watch-later-btn.in-notification.below-menu.top-right {
+    top: 52px;
 }
 
 .watch-later-btn.in-notification.bottom-left,
