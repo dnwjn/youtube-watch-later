@@ -142,33 +142,29 @@ export const computeThumbnailBox = (element: Element) => {
   }
 }
 
-// Positions an overlay button within its card-aligned container. Measures the
-// thumbnail sub-element, not the whole card, so `right`/`bottom` resolve
-// correctly and the button doesn't land over the title/channel text.
-export const computeOverlayButtonStyle = (
-  element: Element,
-  position: string,
-): CSSProperties | undefined => {
-  const { offsetX, offsetY, width, height } = computeThumbnailBox(element)
-
-  if (width <= 0 || height <= 0) {
-    return undefined
-  }
-
+// Positions an overlay button within its card-aligned container, against the
+// thumbnail sub-element rather than the whole card so it doesn't land over the
+// title/channel text. The thumbnail box comes from CSS variables that
+// `trackAnchor` keeps current on the container, so the button follows the
+// thumbnail when it resizes or moves after the first render.
+export const computeOverlayButtonStyle = (position: string): CSSProperties => {
   const isLeft =
     position === ButtonPosition.TopLeft ||
     position === ButtonPosition.BottomLeft
   const isTop =
     position === ButtonPosition.TopLeft || position === ButtonPosition.TopRight
 
+  const x = 'var(--ytwl-thumb-x, 0px)'
+  const y = 'var(--ytwl-thumb-y, 0px)'
+  const width = 'var(--ytwl-thumb-w, 0px)'
+  const height = 'var(--ytwl-thumb-h, 0px)'
+
   return {
     left: isLeft
-      ? `${Math.round(offsetX + 5)}px`
-      : `${Math.max(5, Math.round(offsetX + width - 39))}px`,
+      ? `calc(${x} + 5px)`
+      : `max(5px, calc(${x} + ${width} - 39px))`,
     right: 'unset',
-    top: isTop
-      ? `${Math.round(offsetY + 4)}px`
-      : `${Math.max(4, Math.round(offsetY + height - 38))}px`,
+    top: isTop ? `calc(${y} + 4px)` : `max(4px, calc(${y} + ${height} - 38px))`,
     bottom: 'unset',
   }
 }

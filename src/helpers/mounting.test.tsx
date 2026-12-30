@@ -109,6 +109,229 @@ describe('createOverlayManager', () => {
     manager.teardown()
   })
 
+  const setRect = (element: Element, rect: Partial<DOMRect>) => {
+    element.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 0, height: 0, ...rect }) as DOMRect
+  }
+
+  // A card as on the subscriptions feed before a reflow shrinks it.
+  const addCardWithThumbnail = () => {
+    const card = addCard()
+    const thumbnail = document.createElement('yt-thumbnail-view-model')
+    card.appendChild(thumbnail)
+    setRect(card, { left: 100, top: 200, width: 364, height: 389 })
+    setRect(thumbnail, { left: 100, top: 200, width: 364, height: 313 })
+
+    return { card, thumbnail }
+  }
+
+  const shrinkCard = (card: Element, thumbnail: Element) => {
+    setRect(card, { left: 100, top: 200, width: 364, height: 281 })
+    setRect(thumbnail, { left: 100, top: 200, width: 364, height: 205 })
+  }
+
+  const thumbnailVars = (container: HTMLElement) =>
+    ['x', 'y', 'w', 'h'].map((key) =>
+      container.style.getPropertyValue(`--ytwl-thumb-${key}`),
+    )
+
+  // jsdom has no ResizeObserver: record what is observed and let the test
+  // fire the callback, as the browser does after layout.
+  class FakeResizeObserver {
+    static instances: FakeResizeObserver[] = []
+
+    observed = new Set<Element>()
+    disconnected = false
+
+    constructor(private callback: ResizeObserverCallback) {
+      FakeResizeObserver.instances.push(this)
+    }
+
+    observe(target: Element) {
+      this.observed.add(target)
+    }
+
+    unobserve(target: Element) {
+      this.observed.delete(target)
+    }
+
+    disconnect() {
+      this.observed.clear()
+      this.disconnected = true
+    }
+
+    fire(targets: Element[]) {
+      this.callback(
+        targets.map((target) => ({ target }) as ResizeObserverEntry),
+        this as unknown as ResizeObserver,
+      )
+    }
+  }
+
+  describe('without ResizeObserver', () => {
+    // #301: the thumbnail can resize after the first render (grid reflow,
+    // sidebar toggle), so its box has to be re-measured, not cached.
+    it('keeps the thumbnail box on the container current', async () => {
+      const { card, thumbnail } = addCardWithThumbnail()
+      const manager = createOverlayManager()
+      manager.reconcile([card])
+      await vi.advanceTimersByTimeAsync(250)
+
+      const [container] = getContainers() as HTMLElement[]
+      expect(thumbnailVars(container)).toEqual(['0px', '0px', '364px', '313px'])
+
+      shrinkCard(card, thumbnail)
+      await vi.advanceTimersByTimeAsync(250)
+
+      expect(thumbnailVars(container)).toEqual(['0px', '0px', '364px', '205px'])
+      expect(container.style.height).toBe('281px')
+      manager.teardown()
+    })
+  })
+
+  it('leaves an unchanged container alone', async () => {
+    const { card } = addCardWithThumbnail()
+    const manager = createOverlayManager()
+    manager.reconcile([card])
+    await vi.advanceTimersByTimeAsync(250)
+
+    const [container] = getContainers() as HTMLElement[]
+    const setProperty = vi.spyOn(container.style, 'setProperty')
+    await vi.advanceTimersByTimeAsync(1000)
+
+    // A write would dirty layout and make the next measurement reflow.
+    expect(setProperty).not.toHaveBeenCalled()
+    manager.teardown()
+  })
+
+  describe('with ResizeObserver', () => {
+    beforeEach(() => {
+      FakeResizeObserver.instances = []
+      vi.stubGlobal('ResizeObserver', FakeResizeObserver)
+    })
+
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    const observer = () => FakeResizeObserver.instances[0]
+
+    it('shares one observer between all anchors', async () => {
+      const cards = [
+        addCardWithThumbnail(),
+        addCardWithThumbnail(),
+        addCardWithThumbnail(),
+      ]
+      const manager = createOverlayManager()
+      manager.reconcile(cards.map(({ card }) => card))
+      await vi.advanceTimersByTimeAsync(0)
+
+      expect(FakeResizeObserver.instances).toHaveLength(1)
+      cards.forEach(({ card, thumbnail }) => {
+        expect(observer().observed.has(card)).toBe(true)
+        expect(observer().observed.has(thumbnail)).toBe(true)
+      })
+      manager.teardown()
+    })
+
+    it('updates a container as soon as its thumbnail resizes', async () => {
+      const { card, thumbnail } = addCardWithThumbnail()
+      const manager = createOverlayManager()
+      manager.reconcile([card])
+      await vi.advanceTimersByTimeAsync(250)
+      const [container] = getContainers() as HTMLElement[]
+
+      shrinkCard(card, thumbnail)
+      // No timers advanced: only the observer can have updated it.
+      observer().fire([thumbnail])
+
+      expect(thumbnailVars(container)).toEqual(['0px', '0px', '364px', '205px'])
+      expect(container.style.height).toBe('281px')
+      manager.teardown()
+    })
+
+    it('measures a card once when it and its thumbnail resize together', async () => {
+      const { card, thumbnail } = addCardWithThumbnail()
+      const manager = createOverlayManager()
+      manager.reconcile([card])
+      await vi.advanceTimersByTimeAsync(250)
+
+      const measure = vi.spyOn(card, 'getBoundingClientRect')
+      observer().fire([card, thumbnail])
+
+      // One update measures the card twice: its own rect and, through
+      // computeThumbnailBox, as the thumbnail's origin.
+      expect(measure).toHaveBeenCalledTimes(2)
+      manager.teardown()
+    })
+
+    it('measures every resized card before writing to any container', async () => {
+      const cards = [addCardWithThumbnail(), addCardWithThumbnail()]
+      const manager = createOverlayManager()
+      manager.reconcile(cards.map(({ card }) => card))
+      await vi.advanceTimersByTimeAsync(250)
+
+      const calls: string[] = []
+      cards.forEach(({ card, thumbnail }, index) => {
+        shrinkCard(card, thumbnail)
+        const measure = card.getBoundingClientRect
+        card.getBoundingClientRect = () => {
+          calls.push(`read ${index}`)
+          return measure()
+        }
+      })
+      ;(getContainers() as HTMLElement[]).forEach((container, index) => {
+        const setProperty = container.style.setProperty.bind(container.style)
+        container.style.setProperty = (...args) => {
+          calls.push(`write ${index}`)
+          setProperty(...args)
+        }
+      })
+
+      observer().fire(cards.flatMap(({ card, thumbnail }) => [card, thumbnail]))
+
+      const lastRead = calls.lastIndexOf('read 1')
+      const firstWrite = calls.indexOf('write 0')
+      expect(firstWrite).toBeGreaterThan(lastRead)
+      manager.teardown()
+    })
+
+    it('follows a thumbnail node that YouTube swaps out', async () => {
+      const { card, thumbnail } = addCardWithThumbnail()
+      const manager = createOverlayManager()
+      manager.reconcile([card])
+      await vi.advanceTimersByTimeAsync(250)
+
+      const replacement = document.createElement('yt-thumbnail-view-model')
+      setRect(replacement, { left: 100, top: 200, width: 364, height: 205 })
+      thumbnail.replaceWith(replacement)
+      await vi.advanceTimersByTimeAsync(250)
+
+      expect(observer().observed.has(thumbnail)).toBe(false)
+      expect(observer().observed.has(replacement)).toBe(true)
+      manager.teardown()
+    })
+
+    it('stops observing removed anchors and disconnects on teardown', async () => {
+      const first = addCardWithThumbnail()
+      const second = addCardWithThumbnail()
+      const manager = createOverlayManager()
+      manager.reconcile([first.card, second.card])
+      await vi.advanceTimersByTimeAsync(0)
+
+      manager.reconcile([second.card])
+      expect(observer().observed.has(first.card)).toBe(false)
+      expect(observer().observed.has(first.thumbnail)).toBe(false)
+      expect(observer().observed.has(second.card)).toBe(true)
+
+      // A late callback for an unmounted anchor must not touch anything.
+      expect(() => observer().fire([first.card])).not.toThrow()
+
+      manager.teardown()
+      expect(observer().disconnected).toBe(true)
+    })
+  })
+
   it('removes the host on teardown', () => {
     const manager = createOverlayManager()
     manager.reconcile([addCard()])

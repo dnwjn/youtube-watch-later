@@ -170,43 +170,27 @@ describe('mutationsAffectOverlayAnchors', () => {
 })
 
 describe('computeOverlayButtonStyle', () => {
-  // A sidebar card: the thumbnail sits on the left, title and menu beside it.
-  const addSidebarCard = () => {
-    const card = document.createElement('div')
-    card.className = 'yt-lockup-view-model'
-    const thumbnail = document.createElement('yt-thumbnail-view-model')
-    card.appendChild(thumbnail)
-    document.body.appendChild(card)
-
-    setRect(card, { left: 100, top: 200, width: 400, height: 94 })
-    setRect(thumbnail, { left: 100, top: 200, width: 168, height: 94 })
-
-    return card
-  }
+  const left = 'calc(var(--ytwl-thumb-x, 0px) + 5px)'
+  const right =
+    'max(5px, calc(var(--ytwl-thumb-x, 0px) + var(--ytwl-thumb-w, 0px) - 39px))'
+  const top = 'calc(var(--ytwl-thumb-y, 0px) + 4px)'
+  const bottom =
+    'max(4px, calc(var(--ytwl-thumb-y, 0px) + var(--ytwl-thumb-h, 0px) - 38px))'
 
   it.each([
-    [ButtonPosition.TopLeft, '5px', '4px'],
-    [ButtonPosition.TopRight, '129px', '4px'],
-    [ButtonPosition.BottomLeft, '5px', '56px'],
-    [ButtonPosition.BottomRight, '129px', '56px'],
+    [ButtonPosition.TopLeft, left, top],
+    [ButtonPosition.TopRight, right, top],
+    [ButtonPosition.BottomLeft, left, bottom],
+    [ButtonPosition.BottomRight, right, bottom],
   ])(
-    'places a %s button on the thumbnail, not the whole card',
-    (position, left, top) => {
-      expect(computeOverlayButtonStyle(addSidebarCard(), position)).toEqual({
-        left,
+    'places a %s button against the tracked thumbnail box',
+    (position, expectedLeft, expectedTop) => {
+      expect(computeOverlayButtonStyle(position)).toEqual({
+        left: expectedLeft,
         right: 'unset',
-        top,
+        top: expectedTop,
         bottom: 'unset',
       })
     },
   )
-
-  it('returns undefined while the thumbnail has no size', () => {
-    const card = addSidebarCard()
-    setRect(card.querySelector('yt-thumbnail-view-model')!, {})
-
-    expect(
-      computeOverlayButtonStyle(card, ButtonPosition.TopRight),
-    ).toBeUndefined()
-  })
 })

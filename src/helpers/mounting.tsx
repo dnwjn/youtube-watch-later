@@ -11,8 +11,10 @@ import {
   elementNeedsButton,
 } from '~/helpers/matching'
 import {
+  computeThumbnailBox,
   getOverlayAnchorElements,
   previewOverlayAnchorSelector,
+  thumbnailSelector,
   watchOverlayEviction,
 } from '~/helpers/overlay'
 import { watchThumbnailTrigger } from '~/helpers/thumbnail-trigger'
@@ -137,19 +139,108 @@ const mountInline = (element: Element): InlineMount => {
   }
 }
 
+// Updating a container is split into a measuring phase, which returns the
+// writes to apply: measuring every container before writing any of them
+// costs one layout, where interleaving reads and writes forces one per
+// container.
+type MeasureUpdate = () => () => void
+
+// One ResizeObserver for every overlay anchor (not one per button): its
+// callbacks run after layout and before paint, so a container whose card or
+// thumbnail resizes is updated in the very frame the resize happens, without
+// waiting for the interval below and without a React render.
+const createResizeWatcher = () => {
+  const callbacks = new Map<Element, MeasureUpdate>()
+  const observer =
+    typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver((entries) => {
+          // A card and its thumbnail often resize together: update once.
+          const due = new Set<MeasureUpdate>()
+          entries.forEach((entry) => {
+            const callback = callbacks.get(entry.target)
+            if (callback) due.add(callback)
+          })
+          const writes = Array.from(due, (measure) => measure())
+          writes.forEach((write) => write())
+        })
+
+  return {
+    watch: (target: Element, callback: MeasureUpdate) => {
+      callbacks.set(target, callback)
+      observer?.observe(target)
+    },
+    unwatch: (target: Element) => {
+      callbacks.delete(target)
+      observer?.unobserve(target)
+    },
+    disconnect: () => {
+      callbacks.clear()
+      observer?.disconnect()
+    },
+  }
+}
+
+type ResizeWatcher = ReturnType<typeof createResizeWatcher>
+
 // Right after a (re)mount YouTube may still be laying out the swapped-in
 // content, so the container tracks its anchor at frame rate for a short burst
-// before dropping to a slow interval - otherwise it would sit at a stale
-// position for up to 250ms.
-const trackAnchor = (element: Element, container: HTMLElement) => {
-  const updatePosition = () => {
-    const rect = element.getBoundingClientRect()
+// before dropping to a slow interval. Resizes are picked up at once through
+// the resize watcher; the interval covers anchors that move without resizing
+// (the alignment guard hides their button until it catches up).
+const trackAnchor = (
+  element: Element,
+  container: HTMLElement,
+  resizeWatcher: ResizeWatcher,
+) => {
+  let watchedThumbnail: Element | null = null
+  // Only changed values are written: an unchanged container then leaves
+  // layout clean, so the interval's next read costs no reflow.
+  const written = new Map<string, string>()
 
-    container.style.left = `${rect.left + window.scrollX}px`
-    container.style.top = `${rect.top + window.scrollY}px`
-    container.style.width = `${rect.width}px`
-    container.style.height = `${rect.height}px`
+  const write = (property: string, value: string) => {
+    if (written.get(property) === value) return
+
+    written.set(property, value)
+    container.style.setProperty(property, value)
   }
+
+  // YouTube can swap the thumbnail node inside a card it keeps.
+  const watchThumbnail = () => {
+    const thumbnail = element.querySelector(thumbnailSelector)
+    if (thumbnail === watchedThumbnail) return
+
+    if (watchedThumbnail) resizeWatcher.unwatch(watchedThumbnail)
+    if (thumbnail) resizeWatcher.watch(thumbnail, measure)
+    watchedThumbnail = thumbnail
+  }
+
+  const measure = () => {
+    watchThumbnail()
+
+    const rect = element.getBoundingClientRect()
+    // The button positions itself against the thumbnail box (see
+    // `computeOverlayButtonStyle`), so it follows the thumbnail through
+    // reflows without re-rendering.
+    const thumbnail = computeThumbnailBox(element)
+    const { scrollX, scrollY } = window
+
+    return () => {
+      write('left', `${rect.left + scrollX}px`)
+      write('top', `${rect.top + scrollY}px`)
+      write('width', `${rect.width}px`)
+      write('height', `${rect.height}px`)
+      write('--ytwl-thumb-x', `${Math.round(thumbnail.offsetX)}px`)
+      write('--ytwl-thumb-y', `${Math.round(thumbnail.offsetY)}px`)
+      write('--ytwl-thumb-w', `${Math.round(thumbnail.width)}px`)
+      write('--ytwl-thumb-h', `${Math.round(thumbnail.height)}px`)
+    }
+  }
+
+  const updatePosition = () => measure()()
+
+  resizeWatcher.watch(element, measure)
+  watchThumbnail()
 
   let burstFramesLeft = 30
   let rafId = 0
@@ -166,6 +257,8 @@ const trackAnchor = (element: Element, container: HTMLElement) => {
   return () => {
     cancelAnimationFrame(rafId)
     clearInterval(interval)
+    resizeWatcher.unwatch(element)
+    if (watchedThumbnail) resizeWatcher.unwatch(watchedThumbnail)
   }
 }
 
@@ -175,6 +268,7 @@ const trackAnchor = (element: Element, container: HTMLElement) => {
 export const createOverlayManager = () => {
   const mounts = new Map<Element, () => void>()
   let shadow: ReturnType<typeof createShadowHost> | null = null
+  let resizeWatcher: ResizeWatcher | null = null
 
   const mount = (
     element: Element,
@@ -184,7 +278,8 @@ export const createOverlayManager = () => {
     container.className = 'ytwl-csui-container'
     shadowContainer.appendChild(container)
 
-    const stopTracking = trackAnchor(element, container)
+    resizeWatcher ??= createResizeWatcher()
+    const stopTracking = trackAnchor(element, container, resizeWatcher)
     const root = renderButton(container, {
       element: element as HTMLElement,
       type: 'overlay',
@@ -227,6 +322,8 @@ export const createOverlayManager = () => {
   const teardown = () => {
     mounts.forEach((unmount) => unmount())
     mounts.clear()
+    resizeWatcher?.disconnect()
+    resizeWatcher = null
     shadow?.host.remove()
     shadow = null
   }
