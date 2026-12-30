@@ -9,6 +9,10 @@ categories:
     when:
       labels:
         - 'bug'
+  - title: '📝 Documentation'
+    when:
+      labels:
+        - 'documentation'
   - title: '🛠 Changes'
     when:
       labels:
