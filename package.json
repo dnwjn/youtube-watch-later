@@ -29,7 +29,7 @@
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "zustand": "5.0.15"
+    "zustand": "5.1.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -40,18 +40,18 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "@wxt-dev/auto-icons": "^1.1.2",
-    "@wxt-dev/i18n": "^0.2.8",
+    "@wxt-dev/i18n": "^0.2.9",
     "@wxt-dev/module-react": "^1.2.2",
     "auto-changelog": "^2.7.0",
-    "eslint": "^10.10.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "jsdom": "^31.2.0",
-    "prettier": "3.9.6",
+    "jsdom": "^31.3.0",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2",
     "wxt": "^0.21.5",
     "yaml": "^2.9.1"

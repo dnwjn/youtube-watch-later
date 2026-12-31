@@ -2,3 +2,5 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   sharp: true
+overrides:
+  'htmlparser2@10>domutils': ^4.1.2
